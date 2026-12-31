@@ -114,3 +114,10 @@ h2.besar{font-size:42px;line-height:43px}
 .detail{grid-template-columns:1fr}.detail .pentas{gap:16px;padding:28px 20px}.detail .pentas>div{width:150px}.detail .pentas>div:first-child{padding-top:28px}.detail .pentas>div:last-child{padding-bottom:28px}.detail .rinci{padding:28px 20px 36px}.warna{gap:2px}.warna a{width:66px;font-size:13px}.warna span{width:62px}.detail .aksi{display:grid}.detail .angka{font-size:38px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .muncul{opacity:1;translate:0}}
+/* template di luar seri Amplop */
+.kepala-bagian.lain{margin-top:110px}.sedang{font-size:44px;line-height:48px}
+.kartu-lain{display:grid;gap:56px;margin-top:40px}.kartu-lain article{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px;align-items:center}
+.kartu-lain .panggung{display:flex;justify-content:center;gap:22px;height:460px;padding:48px 32px 0;border-radius:6px;overflow:hidden}.kartu-lain .panggung>div{width:206px;flex:none}.kartu-lain .panggung>div:nth-child(2){margin-top:-22px}
+.kartu-lain .isi{display:grid;gap:12px;justify-items:start}.kartu-lain h3{font-size:44px;line-height:48px}.kartu-lain .aksi{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+@media (max-width:1180px){.kartu-lain article{gap:32px}.kartu-lain .panggung>div{width:176px}.kartu-lain .panggung>div:last-child{display:none}}
+@media (max-width:760px){.kepala-bagian.lain{margin-top:64px}.sedang,.kartu-lain h3{font-size:34px;line-height:38px}.kartu-lain{margin-top:24px}.kartu-lain article{grid-template-columns:minmax(0,1fr);gap:20px}.kartu-lain .panggung{height:320px;padding:32px 16px 0;gap:14px}.kartu-lain .panggung>div{width:148px}}
