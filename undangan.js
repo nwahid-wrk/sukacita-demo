@@ -254,3 +254,5 @@ $('openBtn').onclick = $('openBtn2').onclick = () => {
 const bagian = dariUrl.get('bagian');
 if (D.pratinjau && bagian) { $('cover').style.transition = 'none'; $('cover').classList.add('buka'); terbuka(); document.querySelectorAll('.m,.as,[data-io]').forEach((n) => n.classList.add('tampak')); const ke = () => { const n = $(bagian); if (n && !n.hidden) scrollTo(0, n.getBoundingClientRect().top + scrollY); }; ke(); addEventListener('load', ke); }
 })();
+/* Live Demo: kembali ke halaman asal pengunjung (landing page atau detail template) */
+(() => { const k = document.querySelector('.kembali'); if (!k || !document.referrer) return; const r = new URL(document.referrer), a = new URL(k.href), dasar = a.pathname.replace(/template\/[^/]+\/?$/, ''); if (r.origin === a.origin && r.pathname.startsWith(dasar) && r.pathname !== location.pathname) k.href = r.href; })();

@@ -23,3 +23,6 @@ body{-webkit-touch-callout:none}
 .pita-pratinjau{position:fixed;left:0;right:0;top:0;z-index:70;padding:6px 12px;background:#2E1519;color:#FCF9EF;font:500 13px/18px system-ui,sans-serif;text-align:center}
 .wishes p{overflow-wrap:anywhere}
 .acara p,.bank p,.isi-c p{overflow-wrap:anywhere}
+/* tombol kembali, hanya di Live Demo */
+.kembali{position:fixed;left:12px;top:max(12px,env(safe-area-inset-top));z-index:55;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0 16px 0 12px;border-radius:22px;background:var(--gading);color:var(--marun);font-size:15px;line-height:1;text-decoration:none;box-shadow:0 5px 14px rgba(0,0,0,.32)}
+@media (max-width:759px){#cover.buka~.kembali{padding:0}#cover.buka~.kembali span{display:none}}
