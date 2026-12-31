@@ -1,0 +1,25 @@
+@font-face{font-family:Pinyon;font-display:swap;src:url(font/pinyon.woff2) format("woff2")}
+@font-face{font-family:Caslon;font-display:swap;src:url(font/caslon.woff2) format("woff2")}
+@font-face{font-family:Caslon;font-style:italic;font-display:swap;src:url(font/caslon-italic.woff2) format("woff2")}
+@font-face{font-family:Amiri;font-display:swap;src:url(font/amiri.woff2) format("woff2")}
+img,picture,svg,canvas,video{-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+body{-webkit-touch-callout:none}
+/* foto klien: posisi dan zoom dari dashboard */
+.isi-foto{position:absolute;inset:0;display:block;background-size:cover;background-repeat:no-repeat}
+.pol>div,.gal button>span,.foto-naik>div{position:relative;overflow:hidden}
+.bingkai>div>.isi-foto{border-radius:50%}
+.powered{margin-top:52px;opacity:.75}
+.powered img{width:222px;max-width:72vw;margin:auto}
+#b-video{margin-top:88px}
+.vid{max-width:720px;margin:34px auto 0;background:#f7f1e4;padding:12px;box-shadow:0 20px 34px -10px rgba(0,0,0,.6)}
+.vid>*{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#000 50%/cover}
+.vid button::after{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;width:68px;height:68px;border-radius:50%;background:rgba(20,8,10,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8.500 6v12l9.500-6z'/%3E%3C/svg%3E") 50%/38px no-repeat}
+.jebakan{position:absolute!important;left:-9999px;width:1px!important;height:1px!important;min-height:0!important;opacity:0}
+#cover .ganti-bahasa{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:9;min-height:44px;padding:8px 14px;color:var(--krem);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+#bahasa{font-size:14px;letter-spacing:.04em}
+#b-qr{margin-top:56px}
+#b-qr .qr-kotak{width:236px;margin:22px auto 0;padding:18px;background:#fffdf7;box-shadow:0 16px 30px -12px rgba(0,0,0,.45)}
+#b-qr svg{display:block;width:100%;height:auto}
+.pita-pratinjau{position:fixed;left:0;right:0;top:0;z-index:70;padding:6px 12px;background:#2E1519;color:#FCF9EF;font:500 13px/18px system-ui,sans-serif;text-align:center}
+.wishes p{overflow-wrap:anywhere}
+.acara p,.bank p,.isi-c p{overflow-wrap:anywhere}

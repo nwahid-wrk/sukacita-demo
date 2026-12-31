@@ -1,0 +1,22 @@
+@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(font/jost-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Jost;font-weight:500;font-display:swap;src:url(font/jost-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Jost;font-weight:600;font-display:swap;src:url(font/jost-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-display:swap;src:url(font/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+:root{--marun:#691625;--marun-tua:#4F0F1B;--krem:#FCF9EF;--krem2:#F4EDDD;--krem3:#F1E7D6;--emas:#B88C4D;--garis:#E4D9C6;--tepi:#D8CBB5;--tinta:#2E1519;--tinta2:#5A3D41;--tinta3:#74585B;--isi:#FFFEFA;--hijau:#22502F}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 16px/24px Jost,system-ui,sans-serif;color:var(--tinta);background:var(--krem);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.cg{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;color:var(--marun);letter-spacing:-.01em;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+svg{flex:none;display:block}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--emas);outline-offset:3px;border-radius:4px}
+.tombol{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:26px;background:var(--marun);color:var(--krem);font-weight:500;font-size:17px;line-height:24px;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.tombol:hover{background:var(--marun-tua)}
+.tombol.garis{background:transparent;color:var(--marun);border:1.5px solid var(--marun)}
+.tombol.garis:hover{background:var(--marun);color:var(--krem)}
+.tombol.kecil{min-height:42px;padding:0 18px;border-radius:21px;font-size:15px;gap:8px}
+.tombol:disabled{background:#DCCDB4;border-color:#DCCDB4;color:var(--tinta2);cursor:not-allowed}
