@@ -3,11 +3,34 @@ const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
 document.querySelectorAll('.muncul').forEach((n) => io.observe(n));
 const mb = document.querySelector('.buka-menu'), mn = document.querySelector('.nav nav');
 if (mb) { const s = (v) => { mn.classList.toggle('buka', v); mb.setAttribute('aria-expanded', v); }; mb.onclick = () => s(!mn.classList.contains('buka')); mn.onclick = () => s(false); addEventListener('keydown', (e) => e.key === 'Escape' && s(false)); }
-// strip amplop bergeser halus saat digulir
-const st = [...document.querySelectorAll('.strip img')];
-if (st.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  let t = 0; const g = () => { t = 0; st.forEach((n, i) => (n.style.translate = `0 ${-Math.min(10, scrollY / (i % 2 ? 60 : 90))}%`)); };
-  addEventListener('scroll', () => (t ||= requestAnimationFrame(g)), { passive: true });
+// animasi: judul per kata, bagian yang tertahan lalu bergeser ke samping, undangan yang membesar, kursor panah
+const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches, batas = (v) => Math.min(1, Math.max(0, v));
+if (!tenang) {
+  document.documentElement.classList.add('gerak');
+  for (const j of document.querySelectorAll('h2.besar,h2.sedang,.penutup h2')) {
+    j.replaceChildren(...j.textContent.trim().split(/\s+/).flatMap((k, i) => { const l = document.createElement('span'), d = document.createElement('span'); l.className = 'kata'; d.textContent = k; d.style.setProperty('--i', i); l.append(d); return i ? [' ', l] : [l]; }));
+    io.observe(j);
+  }
+  const st = [...document.querySelectorAll('.strip img')], pg = document.querySelector('.pengalaman'), rel = pg?.querySelector('.rel'), lu = document.querySelector('.luas'), lebar = matchMedia('(min-width:901px) and (min-height:600px)');
+  let t = 0;
+  const maju = (n) => { const r = n.getBoundingClientRect(); return batas(-r.top / Math.max(1, r.height - innerHeight)); };
+  const g = () => {
+    t = 0; st.forEach((n, i) => (n.style.translate = `0 ${-Math.min(10, scrollY / (i % 2 ? 60 : 90))}%`));
+    if (pg) { const p = lebar.matches ? maju(pg) : 0; rel.style.translate = lebar.matches ? `${-batas((p - .06) / .86) * Math.max(0, rel.scrollWidth - document.documentElement.clientWidth)}px 0` : ''; pg.classList.toggle('malam', p > .3); }
+    if (lu) { const r = lu.getBoundingClientRect(); lu.style.setProperty('--p', batas((innerHeight * .45 - r.top) / (r.height - innerHeight * .75)).toFixed(4)); }
+  };
+  addEventListener('scroll', () => (t ||= requestAnimationFrame(g)), { passive: true }); addEventListener('resize', g); addEventListener('load', g); g();
+  if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  const v = document.querySelector('.luas video');
+  if (v) new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.src ||= matchMedia('(max-width:760px)').matches ? v.dataset.hp : v.dataset.lebar; v.play().then(() => v.classList.add('main'), () => {}); } else v.pause(); }, { rootMargin: '200px 0px' }).observe(v);
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && document.querySelector('.panggung,.strip')) {
+    const k = document.createElement('div'); k.className = 'kursor'; k.setAttribute('aria-hidden', 'true'); k.innerHTML = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>'; document.body.append(k);
+    let x = 0, y = 0, a = 0, b = 0, aktif = false, jalan = 0;
+    const ikut = () => { a += (x - a) * .2; b += (y - b) * .2; k.style.transform = `translate3d(${a}px,${b}px,0)`; jalan = aktif || Math.abs(x - a) + Math.abs(y - b) > .5 ? requestAnimationFrame(ikut) : 0; };
+    const cek = (n) => { const s = !!n?.closest?.('a.panggung,.kartu5 a,.strip a,.bingkai'); if (s && !aktif) { if (!k.classList.contains('ada')) { a = x; b = y; } } aktif = s; k.classList.toggle('ada', s); jalan ||= requestAnimationFrame(ikut); };
+    addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; x = e.clientX; y = e.clientY; cek(e.target); }, { passive: true });
+    addEventListener('scroll', () => aktif && cek(document.elementFromPoint(x, y)), { passive: true }); document.documentElement.addEventListener('pointerleave', () => cek(null));
+  }
 }
 // halaman detail: hitung tambahan dan susun pesan order
 const f = document.getElementById('order');
