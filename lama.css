@@ -1,7 +1,8 @@
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:italic;font-display:swap;src:url(font/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
 /* Tambahan SUKACITA untuk template Floral, Adat, dan Game: footer dan tombol kembali */
 img,svg,canvas,video{-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .powered{margin-top:60px;opacity:.8}.powered p{font:italic 400 14px/1.4 "Cormorant Garamond",Georgia,serif;font-size:15px;margin-bottom:-8px}
 .powered span{display:block;width:222px;max-width:72vw;aspect-ratio:1500/410;margin:auto;background:currentColor;-webkit-mask:url(aset/logo-undangan.svg) center/contain no-repeat;mask:url(aset/logo-undangan.svg) center/contain no-repeat}
-.kembali{position:fixed;left:12px;top:max(12px,env(safe-area-inset-top));z-index:35;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0 16px 0 12px;border-radius:22px;background:var(--card);color:var(--ink);font-size:15px;line-height:1;text-decoration:none;box-shadow:0 3px 12px rgba(0,0,0,.18)}
+.kembali{position:fixed;left:12px;top:max(12px,env(safe-area-inset-top));z-index:35;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0 16px 0 12px;border-radius:22px;background:var(--card,#fff);color:var(--ink,#4F0F1B);font-size:15px;line-height:1;text-decoration:none;box-shadow:0 3px 12px rgba(0,0,0,.18)}
 .kembali svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:759px){.kembali.ringkas{padding:0}.kembali.ringkas span{display:none}}

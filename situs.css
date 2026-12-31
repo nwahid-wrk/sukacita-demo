@@ -121,3 +121,5 @@ h2.besar{font-size:42px;line-height:43px}
 .kartu-lain .isi{display:grid;gap:12px;justify-items:start}.kartu-lain h3{font-size:44px;line-height:48px}.kartu-lain .aksi{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
 @media (max-width:1180px){.kartu-lain article{gap:32px}.kartu-lain .panggung>div{width:176px}.kartu-lain .panggung>div:last-child{display:none}}
 @media (max-width:760px){.kepala-bagian.lain{margin-top:64px}.sedang,.kartu-lain h3{font-size:34px;line-height:38px}.kartu-lain{margin-top:24px}.kartu-lain article{grid-template-columns:minmax(0,1fr);gap:20px}.kartu-lain .panggung{height:320px;padding:32px 16px 0;gap:14px}.kartu-lain .panggung>div{width:148px}}
+.pilihan{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}.pilihan a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--tepi);border-radius:20px;font-size:16px;color:var(--tinta)}.pilihan a:hover{border-color:var(--marun);color:var(--marun)}
+.warna.banyak{flex-wrap:wrap;justify-content:flex-start;gap:14px 10px}.warna.banyak img{object-position:50% 48%}
