@@ -42,7 +42,7 @@ if (f) {
     document.getElementById('total').textContent = rp(d.harga + p.reduce((a, x) => a + x.rp, 0));
     document.getElementById('rincian').textContent = `Undangan ${rp(d.harga)}` + p.map((x) => ` + ${x.nama.toLowerCase()} ${rp(x.rp)}`).join('');
     const a = document.getElementById('kirim-order');
-    if (d.wa) a.href = `https://wa.me/${d.wa}?text=` + encodeURIComponent(`Halo SUKACITA, aku mau order undangan ini:\n\nTemplate: ${d.nama}\nTambahan: ${p.map((x) => x.nama).join(', ') || 'Tidak ada'}\nTotal: ${rp(d.harga + p.reduce((s, x) => s + x.rp, 0))}\n\nLihat template: ${location.origin + location.pathname.replace('/template/', '/contoh/')}`);
+    if (d.wa) a.href = `https://wa.me/${d.wa}?text=` + encodeURIComponent(`Halo SUKACITA, aku mau order undangan ini:\n\nTemplate: ${d.nama}\nTambahan: ${p.map((x) => x.nama).join(', ') || 'Tidak ada'}\nTotal: ${rp(d.harga + p.reduce((s, x) => s + x.rp, 0))}${d.demo ? `\n\nLihat template: ${location.origin + location.pathname.replace('/template/', '/contoh/')}` : ''}`);
   };
   f.addEventListener('change', hitung); hitung();
 }
@@ -55,7 +55,7 @@ if (fr) {
     const isi = L.map((n) => n.value.trim()), link = isi.map((v) => v && sah(v)), P = C.filter((n) => n.checked), n = link.filter(Boolean).length + P.length, salah = isi.some((v, i) => v && !link[i]);
     L.forEach((x, i) => { x.setAttribute('aria-invalid', !!(isi[i] && !link[i])); x.disabled = !isi[i] && n >= 3; }); C.forEach((x) => (x.disabled = !x.checked && n >= 3));
     const siap = n > 0 && n <= 3 && !salah; k.classList.remove('salah'); k.textContent = salah ? 'Ada link yang belum benar' : n > 3 ? 'Maksimal 3 referensi' : n ? `${n} dari 3 referensi` : 'Belum ada referensi';
-    const R = [...link.filter(Boolean), ...P.map((x) => `${x.dataset.nama}: ${fr.dataset.asal}/contoh/${x.value}`)], suka = fr.suka.value.trim(), tgl = fr.tanggal.value && new Date(fr.tanggal.value + 'T00:00:00Z').toLocaleDateString('id-ID', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
+    const R = [...link.filter(Boolean), ...P.map((x) => x.dataset.nama + (x.dataset.demo ? `: ${fr.dataset.asal}/contoh/${x.value}` : ''))], suka = fr.suka.value.trim(), tgl = fr.tanggal.value && new Date(fr.tanggal.value + 'T00:00:00Z').toLocaleDateString('id-ID', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
     a.href = fr.dataset.wa && siap ? `https://wa.me/${fr.dataset.wa}?text=` + encodeURIComponent(`Halo SUKACITA, aku mau request template undangan.\n\nReferensi:\n${R.map((x, i) => `${i + 1}. ${x}`).join('\n')}${suka ? `\n\nYang aku suka: ${suka}` : ''}${tgl ? `\n\nTanggal acara: ${tgl}` : ''}`) : awal;
     return siap;
   };
