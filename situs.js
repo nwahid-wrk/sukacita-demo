@@ -46,3 +46,20 @@ if (f) {
   };
   f.addEventListener('change', hitung); hitung();
 }
+// halaman request: 1-3 referensi menjadi pesan WhatsApp
+const fr = document.getElementById('request');
+if (fr) {
+  const k = document.getElementById('hitung-ref'), a = document.getElementById('kirim-request'), L = [...fr.querySelectorAll('[name=link]')], C = [...fr.querySelectorAll('[name=ref]')], awal = a.href;
+  const sah = (v) => { try { const u = new URL(/^https?:\/\//i.test(v) ? v : 'https://' + v); return /\.[a-z]{2,}$/i.test(u.hostname) ? u.href : ''; } catch { return ''; } };
+  const susun = () => {
+    const isi = L.map((n) => n.value.trim()), link = isi.map((v) => v && sah(v)), P = C.filter((n) => n.checked), n = link.filter(Boolean).length + P.length, salah = isi.some((v, i) => v && !link[i]);
+    L.forEach((x, i) => { x.setAttribute('aria-invalid', !!(isi[i] && !link[i])); x.disabled = !isi[i] && n >= 3; }); C.forEach((x) => (x.disabled = !x.checked && n >= 3));
+    const siap = n > 0 && n <= 3 && !salah; k.classList.remove('salah'); k.textContent = salah ? 'Ada link yang belum benar' : n > 3 ? 'Maksimal 3 referensi' : n ? `${n} dari 3 referensi` : 'Belum ada referensi';
+    const R = [...link.filter(Boolean), ...P.map((x) => `${x.dataset.nama}: ${fr.dataset.asal}/contoh/${x.value}`)], suka = fr.suka.value.trim(), tgl = fr.tanggal.value && new Date(fr.tanggal.value + 'T00:00:00Z').toLocaleDateString('id-ID', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
+    a.href = fr.dataset.wa && siap ? `https://wa.me/${fr.dataset.wa}?text=` + encodeURIComponent(`Halo SUKACITA, aku mau request template undangan.\n\nReferensi:\n${R.map((x, i) => `${i + 1}. ${x}`).join('\n')}${suka ? `\n\nYang aku suka: ${suka}` : ''}${tgl ? `\n\nTanggal acara: ${tgl}` : ''}`) : awal;
+    return siap;
+  };
+  fr.addEventListener('input', susun); fr.addEventListener('submit', (e) => e.preventDefault());
+  a.addEventListener('click', (e) => { if (!susun()) { e.preventDefault(); k.classList.add('salah'); if (/Belum/.test(k.textContent)) k.textContent = 'Masukkan minimal 1 referensi dulu'; } });
+  addEventListener('pageshow', susun); susun();
+}
