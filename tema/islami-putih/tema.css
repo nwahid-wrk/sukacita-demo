@@ -1,0 +1,6 @@
+@font-face{font-family:Marcellus;font-display:swap;src:url(../../font/marcellus-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(../../font/alegreya-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:500;font-display:swap;src:url(../../font/alegreya-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Amiri;font-display:swap;src:url(../../font/amiri.woff2) format("woff2")}
+:root{--bg:#fffdf7;--lembut:#f7efdd;--ink:#4a3714;--mute:#75613a;--line:#e0d0a8;--tombol:#7a5c1d;--on:#fffaf0;--isian:#fff;--kaca:#fffdf7;--emas:#c9a85c;--emas-tua:#85641c;--gelap:#efe3c6;--gelap-teks:#4a3714;--gelap-mute:#6b5527;--terang:#76561a;--gading:#fffdf7;--marun:#4a3714;--pola:url(/sukacita-demo/tema/islami/pola.svg);--lengkung:url(/sukacita-demo/tema/islami/lengkung.svg);--bintang:url(/sukacita-demo/tema/islami/bintang.svg);--judul:Marcellus,Georgia,serif;--font:"Alegreya Sans",system-ui,sans-serif;color-scheme:light}
+.gerbang i:nth-child(1){background-image:url(../islami/gerbang-atas.webp)}.gerbang i:nth-child(2){background-image:url(../islami/gerbang-tengah.webp)}.gerbang i:nth-child(3){background-image:url(../islami/gerbang-bawah.webp)}

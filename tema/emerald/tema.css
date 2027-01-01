@@ -26,6 +26,6 @@ html{height:auto}
 .wishes .hapus{display:none!important}
 #ayat .kunci{margin-bottom:-34px}
 /* latar dari kode asli */
-.dam{background-image:radial-gradient(110% 60% at 50% 18%, rgba(226, 196, 140, 0.14), transparent 62%), linear-gradient(rgba(3, 24, 16, 0.42), transparent 22%, transparent 78%, rgba(3, 24, 16, 0.5)), url("bludru.webp")}
-.bel{background-image:radial-gradient(90% 50% at 50% 0%, rgba(226, 196, 140, 0.12), transparent 60%), radial-gradient(90% 55% at 50% 112%, rgba(3, 24, 16, 0.55), transparent 72%), url("bludru.webp")}
-.renda-strip{background-image:url("renda.webp")}
+.dam{background-image:radial-gradient(110% 60% at 50% 18%, rgba(226, 196, 140, 0.14), transparent 62%), linear-gradient(rgba(3, 24, 16, 0.42), transparent 22%, transparent 78%, rgba(3, 24, 16, 0.5)), url("../emerald/bludru.webp")}
+.bel{background-image:radial-gradient(90% 50% at 50% 0%, rgba(226, 196, 140, 0.12), transparent 60%), radial-gradient(90% 55% at 50% 112%, rgba(3, 24, 16, 0.55), transparent 72%), url("../emerald/bludru.webp")}
+.renda-strip{background-image:url("../emerald/renda.webp")}

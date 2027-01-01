@@ -7,13 +7,13 @@
 @font-face{font-family:"Amiri";font-weight:400;font-style:normal;font-display:swap;src:url("../../font/amiri-arabic-400-normal.woff2") format("woff2")}
 /* Tirai Beludru: semua gambar (mawar, tirai, segel) dirender sendiri lewat kode, tanpa aset pihak lain */
 :root{
---tirai:url("tirai.webp");
---selempang:url("selempang.webp");
---rangkaian:url("rangkaian.webp");
---tangkai:url("tangkai.webp");
---segel:url("segel.webp");
---latar:url("latar.webp");
---kertas:url("kertas.webp");
+--tirai:url("/sukacita-demo/tema/tirai-cokelat/tirai.webp");
+--selempang:url("/sukacita-demo/tema/tirai-cokelat/selempang.webp");
+--rangkaian:url("/sukacita-demo/tema/tirai-cokelat/rangkaian.webp");
+--tangkai:url("/sukacita-demo/tema/tirai-cokelat/tangkai.webp");
+--segel:url("/sukacita-demo/tema/tirai-cokelat/segel.webp");
+--latar:url("/sukacita-demo/tema/tirai-cokelat/latar.webp");
+--kertas:url("/sukacita-demo/tema/tirai-cokelat/kertas.webp");
 
 --malam:#130b07;--marun:#341e12;--marun2:#54311d;--krem:#f3e7d5;--tinta:#2b190f;--teks:#4d2b27;--emas:#d3ab66;--emas2:#8a5f22;
 --script:"Imperial Script","Snell Roundhand",cursive;--serif:"Bodoni Moda","Didot",Georgia,serif;--font:"EB Garamond",Georgia,serif;

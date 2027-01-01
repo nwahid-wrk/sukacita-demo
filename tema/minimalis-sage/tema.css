@@ -1,0 +1,6 @@
+@font-face{font-family:"Bodoni Moda";font-display:swap;src:url(../../font/bodoni-moda-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-style:italic;font-display:swap;src:url(../../font/bodoni-moda-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:400;font-display:swap;src:url(../../font/instrument-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:500;font-display:swap;src:url(../../font/instrument-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Amiri;font-display:swap;src:url(../../font/amiri.woff2) format("woff2")}
+:root{--bg:#eef1e8;--lembut:#e0e7d6;--ink:#25331f;--mute:#55634c;--line:#c2cbb8;--tombol:#2f3f29;--on:#f4f6ef;--isian:transparent;--kaca:#eef1e8;--balik:#2f3f29;--balik-mute:#b9c6ad;--gading:#eef1e8;--marun:#25331f;--judul:"Bodoni Moda",Didot,serif;--font:"Instrument Sans",system-ui,sans-serif;color-scheme:light}

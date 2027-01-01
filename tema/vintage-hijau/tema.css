@@ -1,0 +1,6 @@
+@font-face{font-family:"IM Fell English";font-display:swap;src:url(../../font/im-fell-english-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IM Fell English";font-style:italic;font-display:swap;src:url(../../font/im-fell-english-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"IM Fell English SC";font-display:swap;src:url(../../font/im-fell-english-sc-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Special Elite";font-display:swap;src:url(../../font/special-elite-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Amiri;font-display:swap;src:url(../../font/amiri.woff2) format("woff2")}
+:root{--bg:#fbf0dc;--lembut:#efe0c3;--ink:#1f2f25;--mute:#4f5f4a;--line:#a9a983;--tombol:#284535;--on:#f4edcf;--isian:transparent;--kaca:#f5e7c9;--cap:#8f3524;--meja:#1d2f25;--meja-terang:#38543f;--meja-teks:#eee6c8;--meja-mute:#b3bd97;--gading:#f5e7c9;--marun:#1f2f25;--kertas:url(/sukacita-demo/tema/vintage/kertas.webp);--foto:sepia(.38) saturate(.85) contrast(.97);--judul:"IM Fell English",Georgia,serif;--kepala:"IM Fell English SC",Georgia,serif;--ketik:"Special Elite","Courier New",monospace;--font:"IM Fell English",Georgia,serif;color-scheme:light}

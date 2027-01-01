@@ -554,8 +554,8 @@ html{height:auto}
 .wishes .hapus{display:none!important}
 
 /* latar dari kode asli */
-.dam{background-image:radial-gradient(110% 60% at 50% 18%, rgba(226, 196, 140, 0.13), transparent 62%), linear-gradient(rgba(20, 2, 7, 0.42), transparent 22%, transparent 78%, rgba(20, 2, 7, 0.5)), url("bludru.webp")}
-.bel{background-image:radial-gradient(90% 50% at 50% 0%, rgba(226, 196, 140, 0.11), transparent 60%), radial-gradient(90% 55% at 50% 112%, rgba(20, 2, 7, 0.55), transparent 72%), url("bludru.webp")}
-.gad{background-image:linear-gradient(rgba(241, 234, 220, 0.45), rgba(241, 234, 220, 0.45)), url("kertas.webp")}
-.kartu{background-image:linear-gradient(rgba(243, 236, 223, 0.55), rgba(243, 236, 223, 0.55)), url("kertas.webp")}
-.renda-strip{background-image:url("renda.webp")}
+.dam{background-image:radial-gradient(110% 60% at 50% 18%, rgba(226, 196, 140, 0.13), transparent 62%), linear-gradient(rgba(20, 2, 7, 0.42), transparent 22%, transparent 78%, rgba(20, 2, 7, 0.5)), url("../burgundy/bludru.webp")}
+.bel{background-image:radial-gradient(90% 50% at 50% 0%, rgba(226, 196, 140, 0.11), transparent 60%), radial-gradient(90% 55% at 50% 112%, rgba(20, 2, 7, 0.55), transparent 72%), url("../burgundy/bludru.webp")}
+.gad{background-image:linear-gradient(rgba(241, 234, 220, 0.45), rgba(241, 234, 220, 0.45)), url("../burgundy/kertas.webp")}
+.kartu{background-image:linear-gradient(rgba(243, 236, 223, 0.55), rgba(243, 236, 223, 0.55)), url("../burgundy/kertas.webp")}
+.renda-strip{background-image:url("../burgundy/renda.webp")}
