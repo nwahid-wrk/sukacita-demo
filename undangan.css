@@ -15,7 +15,11 @@ body{-webkit-touch-callout:none}
 .vid>*{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#000 50%/cover}
 .vid button::after{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;width:68px;height:68px;border-radius:50%;background:rgba(20,8,10,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8.500 6v12l9.500-6z'/%3E%3C/svg%3E") 50%/38px no-repeat}
 .jebakan{position:absolute!important;left:-9999px;width:1px!important;height:1px!important;min-height:0!important;opacity:0}
-#cover .ganti-bahasa{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:9;min-height:44px;padding:8px 14px;color:var(--krem);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+#cover .ganti-bahasa{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:9;display:flex;align-items:center;min-height:44px;padding:0;background:none;border:0;color:#fff;font:500 14px/1 Jost,system-ui,sans-serif;letter-spacing:.06em;cursor:pointer}
+#cover .ganti-bahasa span{padding:10px 13px;background:rgba(20,8,10,.55);transition:background .2s,color .2s}
+#cover .ganti-bahasa span:first-child{border-radius:18px 0 0 18px;padding-left:15px}
+#cover .ganti-bahasa span:last-child{border-radius:0 18px 18px 0;padding-right:15px}
+#cover .ganti-bahasa .aktif{background:#fffaf0;color:#3a1018}
 #bahasa{font-size:14px;letter-spacing:.04em}
 #b-qr{margin-top:56px}
 #b-qr .qr-kotak{width:236px;margin:22px auto 0;padding:18px;background:#fffdf7;box-shadow:0 16px 30px -12px rgba(0,0,0,.45)}

@@ -6,7 +6,10 @@ const el = (tag, props = {}, kids = []) => { const n = Object.assign(document.cr
 const reduksi = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const simpan = { get(k) { try { return JSON.parse(localStorage.getItem('sukacita-' + D.slug + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem('sukacita-' + D.slug + k, JSON.stringify(v)); } catch {} } };
 const dariUrl = new URLSearchParams(location.search);
-let bhs = D.bahasa.includes(simpan.get('-bahasa')) ? simpan.get('-bahasa') : D.bahasa[0];
+// bahasa awal = bahasa tamu dari daftar tamu; pilihan tamu sendiri diingat per link
+const kBahasa = '-bahasa' + (D.kode ? '-' + D.kode : '');
+const mauBahasa = (D.pratinjau && dariUrl.get('bahasa')) || simpan.get(kBahasa); // ?bahasa=en hanya untuk contoh dan preview
+let bhs = D.bahasa.includes(mauBahasa) ? mauBahasa : D.bahasa[0];
 let T = D.t[bhs];
 
 /* ---------- kunci gambar: klik kanan, tahan lama, seret, salin ---------- */
@@ -52,18 +55,19 @@ const kAcara = D.acara.map((a, i) => {
 const utama = D.acara[0];
 if (utama) {
   const g = (iso) => iso.replace(/[-:]|\.\d{3}/g, '');
-  $('gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(`Pernikahan ${D.wanita.panggilan} & ${D.pria.panggilan}`) + `&dates=${g(utama.mulai)}/${g(D.acara.at(-1).selesai)}&location=` + encodeURIComponent([utama.tempat, utama.alamat].filter(Boolean).join(', '));
+  $('gcal').dataset.url = `https://calendar.google.com/calendar/render?action=TEMPLATE&dates=${g(utama.mulai)}/${g(D.acara.at(-1).selesai)}&location=` + encodeURIComponent([utama.tempat, utama.alamat].filter(Boolean).join(', '));
   const tick = () => { const s = Math.max(0, Math.floor((new Date(utama.mulai) - Date.now()) / 1000)); $('cd-d').textContent = Math.floor(s / 86400); $('cd-h').textContent = Math.floor(s / 3600) % 24; $('cd-m').textContent = Math.floor(s / 60) % 60; $('cd-s').textContent = s % 60; };
   tick(); setInterval(tick, 1000);
 } else { document.querySelector('.count').hidden = true; $('gcal').hidden = true; }
-if (D.dress) { $('teks-dress').textContent = D.dress.teks; D.dress.warna.forEach((c) => { const i = el('i'); i.style.background = c; $('dress').append(i); }); } else $('b-dress').hidden = true;
+if (D.dress) { D.dress.warna.forEach((c) => { const i = el('i'); i.style.background = c; $('dress').append(i); }); } else $('b-dress').hidden = true;
 
 /* ---------- cerita ---------- */
-D.cerita.forEach((c, i) => {
+const kCerita = D.cerita.map((c, i) => {
+  const w = T.ceritaIsi[i].waktu, b = { waktu: [], h3: el('h3'), p: el('p') }, jam = () => { const n = el('time'); b.waktu.push(n); return n; };
   const li = el('li');
-  if (c.foto) { const f = el('div'), p = el('div', { className: 'pol' }, [f, el('time', { textContent: c.waktu })]); p.style.setProperty('--r', (i % 2 ? 3.5 : -3.5) + 'deg'); pasang(f, c.foto); li.append(el('div', { className: 'm' }, [p])); }
-  const isi = el('div', { className: 'isi-c m' }, [c.waktu && el('time', { textContent: c.waktu }), el('h3', { textContent: c.judul }), el('p', { textContent: c.isi })]);
-  isi.style.setProperty('--d', '.15s'); li.append(isi); $('story').append(li);
+  if (c.foto) { const f = el('div'), p = el('div', { className: 'pol' }, [f, jam()]); p.style.setProperty('--r', (i % 2 ? 3.5 : -3.5) + 'deg'); pasang(f, c.foto); li.append(el('div', { className: 'm' }, [p])); }
+  const isi = el('div', { className: 'isi-c m' }, [w && jam(), b.h3, b.p]);
+  isi.style.setProperty('--d', '.15s'); li.append(isi); $('story').append(li); return b;
 });
 if (!D.cerita.length) $('b-cerita').hidden = true;
 
@@ -122,7 +126,8 @@ $('kado').onclick = () => {
 /* ---------- ayat, turut mengundang ---------- */
 if (D.basmalah) { $('basmalah').textContent = D.basmalah; $('basmalah').hidden = false; }
 if (D.arab) { $('ayat-ar').textContent = D.arab.ayat; $('ayat-ar').hidden = false; }
-if (D.turut.length) { $('turut').hidden = false; $('turut').append(tt('p', 'turut'), el('ul', {}, D.turut.map((n) => el('li', { textContent: n })))); }
+const kTurut = el('ul');
+if (D.turut) { $('turut').hidden = false; $('turut').append(tt('p', 'turut'), kTurut); }
 
 /* ---------- QR check-in ---------- */
 if (D.qr) {
@@ -157,21 +162,25 @@ $('form').onsubmit = async (e) => {
     const r = await fetch('/api/rsvp', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ slug: D.slug, kode: D.kode, izin: D.izin, nama, hadir: pilih(), jumlah: +$('jumlah').value, ucapan: $('ucapan').value.trim(), situs: document.querySelector('.jebakan').value }) });
     const j = await r.json(); if (!r.ok) throw j;
     U = j; simpan.set('-nama', nama); $('ucapan').value = ''; gambarRsvp(); st.textContent = T.terima;
-  } catch (x) { st.textContent = (x && x.pesan) || T.gagal; }
+  } catch (x) { st.textContent = (bhs === 'id' && x && x.pesan) || T.gagal; }
   tb.disabled = false;
 };
 
 /* ---------- bahasa ---------- */
-const amb = (() => { if (D.bahasa.length < 2) return null; const b = el('button', { type: 'button', className: 'ganti-bahasa' }); $('cover').append(b); $('bahasa').hidden = false; b.onclick = $('bahasa').onclick = () => { bhs = bhs === 'id' ? 'en' : 'id'; simpan.set('-bahasa', bhs); terjemah(); }; return b; })();
+const amb = (() => { if (D.bahasa.length < 2) return null; const b = el('button', { type: 'button', className: 'ganti-bahasa' }, [el('span', { textContent: 'ID', lang: 'id' }), el('span', { textContent: 'EN', lang: 'en' })]); $('cover').append(b); $('bahasa').hidden = false; b.onclick = $('bahasa').onclick = () => { bhs = bhs === 'id' ? 'en' : 'id'; simpan.set(kBahasa, bhs); terjemah(); }; return b; })();
 function terjemah() {
   T = D.t[bhs]; document.documentElement.lang = bhs;
   document.querySelectorAll('[data-t]').forEach((n) => (n.textContent = T[n.dataset.t] ?? ''));
   document.querySelectorAll('[data-tp]').forEach((n) => (n.placeholder = T[n.dataset.tp]));
   kAcara.forEach((b, i) => { b.h3.textContent = T.acara[i].nama; b.tgl.textContent = T.acara[i].tgl; b.jam.textContent = T.acara[i].jam; b.maps.textContent = T.maps; });
+  kCerita.forEach((b, i) => { const c = T.ceritaIsi[i]; b.waktu.forEach((n) => (n.textContent = c.waktu)); b.h3.textContent = c.judul; b.p.textContent = c.isi; });
+  if (D.dress) $('teks-dress').textContent = T.dressTeks;
+  kTurut.replaceChildren(...T.turutNama.map((n) => el('li', { textContent: n })));
+  if (utama) $('gcal').href = $('gcal').dataset.url + '&text=' + encodeURIComponent(`${bhs === 'en' ? 'The Wedding of' : 'Pernikahan'} ${D.wanita.panggilan} & ${D.pria.panggilan}`);
   kartuBank.forEach((n) => (n.textContent = `${T.atasNama} ${n.dataset.an}`));
   $('tgl').textContent = T.tgl; $('guest').textContent = D.tamu || (dariUrl.get('to') || '').replace(/\+/g, ' ').trim().slice(0, 60) || T.tamu;
   document.querySelector('cite').hidden = !T.sumber;
-  if (amb) { amb.textContent = T.bahasa; $('bahasa').textContent = bhs === 'id' ? 'EN' : 'ID'; $('bahasa').setAttribute('aria-label', T.bahasa); }
+  if (amb) { [...amb.children].forEach((n) => n.classList.toggle('aktif', n.lang === bhs)); amb.setAttribute('aria-label', T.bahasa); $('bahasa').textContent = bhs === 'id' ? 'EN' : 'ID'; $('bahasa').setAttribute('aria-label', T.bahasa); }
   gambarRsvp(); muat();
 }
 
