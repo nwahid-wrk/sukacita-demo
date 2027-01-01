@@ -1,0 +1,16 @@
+/* Tambahan untuk tema Tirai Beludru, dimuat setelah tema.css dan undangan.css */
+:root{--gading:#fffaf0}
+#cover.selesai{visibility:hidden;opacity:0;transition:opacity .9s,visibility 0s .9s}
+.isi h1 span,#home h2,#akhir h2{max-width:100%}
+.foto{position:relative;overflow:hidden}.foto.polos{display:grid;place-items:center;background:var(--krem);color:var(--marun2);font:120px/1 var(--script)}
+.acara .tpt{font-weight:500;margin-top:10px}
+.satu{grid-template-columns:1fr!important}
+.story .pol{aspect-ratio:4/3;margin:0 10px 16px;box-shadow:0 0 0 5px var(--krem),0 0 0 6.5px var(--emas2)}.story .pol>div{width:100%;height:100%;background:center/cover}.story .pol time{display:none}
+.gal button{position:relative;cursor:zoom-in}.gal button>span{place-self:stretch;display:block;background:center/cover}
+#b-video{margin-top:56px}#galeri[hidden]+#b-video{margin-top:0}.vid{background:var(--kertas);color:var(--tinta)}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 30px;margin:22px 0 26px}.stats div{min-width:84px}.stats b{display:block;font:400 32px/1.15 var(--serif);color:var(--marun2);font-variant-numeric:lining-nums}.stats span{font-size:15px}
+.bank .btn{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 1px currentColor}
+.powered{margin-top:60px;opacity:.8}.powered p{font-style:italic;font-size:15px;margin-bottom:-8px}
+.powered span{display:block;width:222px;max-width:72vw;aspect-ratio:1500/410;margin:auto;background:currentColor;-webkit-mask:url(aset/logo-undangan.svg) center/contain no-repeat;mask:url(aset/logo-undangan.svg) center/contain no-repeat}
+#b-qr{color:inherit}#b-qr h2{font-size:30px}
+#bahasa{font-weight:500}

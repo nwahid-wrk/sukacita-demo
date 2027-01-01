@@ -1,7 +1,8 @@
 /* Mesin undangan SUKACITA: satu kode untuk semua tema. Isi berasal dari dashboard (#isi). */
 (() => {
 const D = JSON.parse(document.getElementById('isi').textContent);
-const $ = (id) => document.getElementById(id);
+// Bagian yang tidak ada di sebuah tema diganti elemen kosong, jadi satu kode ini dipakai semua tema.
+const tiada = {}, $ = (id) => document.getElementById(id) || (tiada[id] ||= document.createElement('div'));
 const el = (tag, props = {}, kids = []) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((x) => x != null && x !== false)); return n; };
 const reduksi = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const simpan = { get(k) { try { return JSON.parse(localStorage.getItem('sukacita-' + D.slug + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem('sukacita-' + D.slug + k, JSON.stringify(v)); } catch {} } };
@@ -11,6 +12,8 @@ const kBahasa = '-bahasa' + (D.kode ? '-' + D.kode : '');
 const mauBahasa = (D.pratinjau && dariUrl.get('bahasa')) || simpan.get(kBahasa); // ?bahasa=en hanya untuk contoh dan preview
 let bhs = D.bahasa.includes(mauBahasa) ? mauBahasa : D.bahasa[0];
 let T = D.t[bhs];
+// gaya khusus sebuah tema (misalnya /gaya-tirai.js)
+const bagi = { D, $, el, reduksi }, GY = window.GAYA ? window.GAYA(bagi) : null;
 
 /* ---------- kunci gambar: klik kanan, tahan lama, seret, salin ---------- */
 const isian = (e) => e.target.closest && e.target.closest('input,textarea,select,[contenteditable]');
@@ -33,7 +36,7 @@ pasang($('foto-sampul'), D.sampul.amplop); pasang($('foto-utama'), D.sampul.utam
 for (const s of ['wanita', 'pria']) {
   const p = D[s], h = $('nm-' + s), ig = $('ig-' + s);
   pasang($('foto-' + s), p.foto);
-  h.textContent = p.nama; if (p.gelar) h.append(el('span', { textContent: p.gelar }));
+  h.textContent = p.nama; if (p.gelar) h.append(el('span', { className: 'gelar', textContent: p.gelar }));
   if (p.ig) { ig.textContent = '@' + p.ig; ig.href = 'https://instagram.com/' + p.ig; } else ig.hidden = true;
   $('in-' + s[0]).textContent = (p.panggilan || '').trim()[0] || '';
   document.querySelectorAll(`[data-k="${s}.panggilan"]`).forEach((n) => (n.textContent = p.panggilan || '…'));
@@ -41,13 +44,11 @@ for (const s of ['wanita', 'pria']) {
 
 /* ---------- strip renda di antara bagian ---------- */
 const renda = (id, pos) => $(id).prepend(el('div', { className: 'renda-strip renda-' + pos, ariaHidden: 'true' }));
-for (const id of ['gad-ayat', 'b-cerita', 'rsvp']) { renda(id, 'atas'); renda(id, 'bawah'); }
-renda('akhir', 'akhir');
+if (!GY) { for (const id of ['gad-ayat', 'b-cerita', 'rsvp']) { renda(id, 'atas'); renda(id, 'bawah'); } renda('akhir', 'akhir'); }
 
 /* ---------- acara ---------- */
 const kAcara = D.acara.map((a, i) => {
-  const [gaya, gbr] = D.hiasan[i % 2];
-  const h = el('div', { className: 'as' }); h.style.cssText = gaya; h.setAttribute('aria-hidden', 'true'); h.append(el('span', {}, [el('img', { src: gbr, alt: '' })]));
+  let h = null; if (D.hiasan) { const [gaya, gbr] = D.hiasan[i % 2]; h = el('div', { className: 'as' }); h.style.cssText = gaya; h.setAttribute('aria-hidden', 'true'); h.append(el('span', {}, [el('img', { src: gbr, alt: '' })])); }
   const b = { h3: el('h3'), tgl: el('p'), jam: el('p', { className: 'jam' }), maps: el('a', { className: 'btn', target: '_blank', rel: 'noopener', href: a.maps }) };
   const k = el('article', { className: 'kartu acara m' }, [h, b.h3, b.tgl, b.jam, el('p', { className: 'tpt', textContent: a.tempat }), a.alamat && el('p', { textContent: a.alamat }), a.tempat && b.maps]);
   k.style.setProperty('--d', (i % 3) * 0.15 + 's'); $('events').append(k); return b;
@@ -141,7 +142,7 @@ let U = D.ucapan || { stat: [0, 0, 0, 0], daftar: [] };
 function gambarRsvp() {
   const L = [T.respons, T.hadir, T.totalTamu, T.tidakHadir];
   $('stats').replaceChildren(...U.stat.map((v, i) => el('div', {}, [el('b', { textContent: v }), el('span', { textContent: L[i] })])));
-  document.querySelector('.rs').classList.toggle('ada', U.daftar.length > 0);
+  document.querySelector('.rs')?.classList.toggle('ada', U.daftar.length > 0);
   const st = { hadir: T.hadir, tidak: T.tidak, ragu: T.ragu };
   $('wishes').replaceChildren(...(U.daftar.length ? U.daftar.map((u) => el('div', {}, [el('b', { textContent: u.nama }), el('small', { textContent: st[u.hadir] }), el('p', { textContent: u.ucapan })])) : [el('p', { className: 'kosong', textContent: T.kosong })]));
 }
@@ -181,11 +182,12 @@ function terjemah() {
   $('tgl').textContent = T.tgl; $('guest').textContent = D.tamu || (dariUrl.get('to') || '').replace(/\+/g, ' ').trim().slice(0, 60) || T.tamu;
   document.querySelector('cite').hidden = !T.sumber;
   if (amb) { [...amb.children].forEach((n) => n.classList.toggle('aktif', n.lang === bhs)); amb.setAttribute('aria-label', T.bahasa); $('bahasa').textContent = bhs === 'id' ? 'EN' : 'ID'; $('bahasa').setAttribute('aria-label', T.bahasa); }
-  gambarRsvp(); muat();
+  GY?.terjemah?.(bhs, T); gambarRsvp(); muat();
 }
 
 /* ---------- nama selalu muat satu baris ---------- */
 function muat() {
+  if (GY) return GY.muat?.();
   document.querySelectorAll('.c-atas h1,#home h2,#akhir h2').forEach((h) => {
     h.style.whiteSpace = ''; h.style.fontSize = '';
     if (h.closest('#home') && innerWidth >= 1000 && innerHeight >= 600) return;
@@ -220,10 +222,11 @@ $('gulir').onclick = () => setAuto(!auto);
 for (const e of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(e, (v) => { if (main.inert) return; sentuh = true; if (auto && !v.target.closest?.('#gulir')) setAuto(false); }, { passive: true });
 
 /* ---------- kelopak jatuh ---------- */
-const kv = $('kelopak'), g = kv.getContext('2d'), kel = [], kp = new Image(); kp.src = D.kelopak; let kjalan = false;
+const kv = $('kelopak'), g = kv.getContext('2d'), kel = [], warnaKel = Array.isArray(D.kelopak) ? D.kelopak : null, kp = new Image(); if (!warnaKel) kp.src = D.kelopak; let kjalan = false;
 function ukur() { const d = Math.min(devicePixelRatio || 1, 2); kv.width = innerWidth * d; kv.height = innerHeight * d; g.setTransform(d, 0, 0, d, 0, 0); }
 ukur(); addEventListener('resize', ukur);
-const baru = (x, y, vx, vy, tetap) => ({ x, y, vx, vy, r: tetap ? 16 + Math.random() * 16 : 18 + Math.random() * 24, a: Math.random() * 6.3, b: Math.random() * 6.3, va: (Math.random() - 0.5) * 0.03, vb: 0.012 + Math.random() * 0.025, tetap });
+const baru = (x, y, vx, vy, tetap) => ({ x, y, vx, vy, r: tetap ? 16 + Math.random() * 16 : 18 + Math.random() * 24, a: Math.random() * 6.3, b: Math.random() * 6.3, va: (Math.random() - 0.5) * 0.03, vb: 0.012 + Math.random() * 0.025, tetap, c: warnaKel && warnaKel[Math.random() * warnaKel.length | 0] });
+function lukis(k) { const r = k.r * 0.42; g.globalAlpha = 0.92; g.fillStyle = k.c; g.beginPath(); g.moveTo(0, r); g.bezierCurveTo(-r * 1.25, r * 0.3, -r, -r, -r * 0.15, -r * 0.8); g.quadraticCurveTo(0, -r * 0.62, r * 0.15, -r * 0.8); g.bezierCurveTo(r, -r, r * 1.25, r * 0.3, 0, r); g.fill(); g.globalAlpha = 0.22; g.fillStyle = '#fff'; g.beginPath(); g.ellipse(-r * 0.25, -r * 0.2, r * 0.35, r * 0.6, 0.4, 0, 7); g.fill(); }
 function hujan() {
   if (reduksi) return; const kecil = innerWidth < 700;
   for (let i = 0; i < (kecil ? 22 : 40); i++) { const s = -Math.PI * Math.random(), v = 4 + Math.random() * 10; kel.push(baru(innerWidth / 2, innerHeight * 0.55, Math.cos(s) * v, Math.sin(s) * v - 2, false)); }
@@ -234,8 +237,8 @@ function gambar() {
   g.clearRect(0, 0, innerWidth, innerHeight);
   for (let i = kel.length; i--; ) { const k = kel[i]; k.vx *= 0.972; k.vy = k.vy * 0.965 + 0.04; k.a += k.va; k.b += k.vb; k.x += k.vx + Math.sin(k.b) * 0.8; k.y += k.vy;
     if (k.y > innerHeight + 30) { if (k.tetap) { k.y = -30; k.x = Math.random() * innerWidth; } else { kel.splice(i, 1); continue; } }
-    if (!kp.complete || !kp.naturalWidth) continue;
-    g.save(); g.translate(k.x, k.y); g.rotate(k.a); g.scale(1, 0.3 + 0.7 * Math.abs(Math.cos(k.b))); g.drawImage(kp, -k.r / 2, -k.r * 0.35, k.r, k.r * 0.7); g.restore(); }
+    if (!warnaKel && (!kp.complete || !kp.naturalWidth)) continue;
+    g.save(); g.translate(k.x, k.y); g.rotate(k.a); g.scale(1, 0.3 + 0.7 * Math.abs(Math.cos(k.b))); if (warnaKel) lukis(k); else g.drawImage(kp, -k.r / 2, -k.r * 0.35, k.r, k.r * 0.7); g.restore(); }
   if (kel.length) requestAnimationFrame(gambar); else kjalan = false;
 }
 
@@ -249,19 +252,22 @@ addEventListener('scroll', () => (px ||= requestAnimationFrame(paralaks)), { pas
 /* ---------- buka undangan ---------- */
 const gulirBadan = (v) => (document.documentElement.style.overflow = document.body.style.overflow = v);
 main.inert = apung.inert = true; gulirBadan('hidden'); history.scrollRestoration = 'manual';
-function terbuka() { $('cover').classList.add('selesai'); main.inert = apung.inert = false; gulirBadan(''); document.querySelectorAll('.m,.as,[data-io]').forEach((n) => io.observe(n)); awalGaleri(); }
+const MUNCUL = '.m,.as,.mekar,[data-io]', amati = () => document.querySelectorAll(MUNCUL).forEach((n) => { if (!n.classList.contains('tampak')) io.observe(n); });
+Object.assign(bagi, { setAuto, amati });
+function terbuka() { $('cover').classList.add('selesai'); main.inert = apung.inert = false; gulirBadan(''); amati(); awalGaleri(); }
 $('openBtn').onclick = $('openBtn2').onclick = () => {
-  const c = $('cover'); if (c.classList.contains('buka')) return;
-  c.classList.add('buka'); setMusic(true);
+  const c = $('cover'); if (c.classList.contains('buka') || c.classList.contains('pecah')) return;
+  const W = reduksi ? 0 : 1, jeda = GY?.buka || { hujan: 1500, usai: 5200, auto: 10500 };
+  if (GY) GY.mulai(c, W); else c.classList.add('buka');
+  setMusic(true);
   if (D.kode && !D.pratinjau) fetch('/api/buka', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ slug: D.slug, kode: D.kode }) }).catch(() => {});
-  const W = reduksi ? 0 : 1;
-  setTimeout(hujan, 1500 * W);
-  setTimeout(() => { scrollTo(0, 0); terbuka(); }, 5200 * W);
-  if (!reduksi) setTimeout(() => { if (!sentuh && scrollY < 5) setAuto(true); }, 10500);
+  setTimeout(hujan, jeda.hujan * W);
+  setTimeout(() => { scrollTo(0, 0); terbuka(); }, jeda.usai * W);
+  if (!reduksi) setTimeout(() => { if (!sentuh && scrollY < 5) setAuto(true); }, jeda.auto);
 };
 /* pratinjau dashboard: langsung ke bagian yang sedang diisi */
 const bagian = dariUrl.get('bagian');
-if (D.pratinjau && bagian) { $('cover').style.transition = 'none'; $('cover').classList.add('buka'); terbuka(); document.querySelectorAll('.m,.as,[data-io]').forEach((n) => n.classList.add('tampak')); const ke = () => { const n = $(bagian); if (n && !n.hidden) scrollTo(0, n.getBoundingClientRect().top + scrollY); }; ke(); addEventListener('load', ke); }
+if (D.pratinjau && bagian) { $('cover').style.transition = 'none'; $('cover').classList.add('buka'); terbuka(); document.querySelectorAll(MUNCUL).forEach((n) => n.classList.add('tampak')); const ke = () => { const n = $(bagian); if (n && !n.hidden) scrollTo(0, n.getBoundingClientRect().top + scrollY); }; ke(); addEventListener('load', ke); }
 })();
 /* Live Demo: kembali ke halaman asal pengunjung (landing page atau detail template) */
 (() => { const k = document.querySelector('.kembali'); if (!k || !document.referrer) return; const r = new URL(document.referrer), a = new URL(k.href), dasar = a.pathname.replace(/template\/[^/]+\/?$/, ''); if (r.origin === a.origin && r.pathname.startsWith(dasar) && r.pathname !== location.pathname) k.href = r.href; })();
