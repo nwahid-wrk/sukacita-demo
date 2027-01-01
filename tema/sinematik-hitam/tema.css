@@ -1,0 +1,5 @@
+@font-face{font-family:"Limelight";font-display:swap;src:url(../../font/limelight-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:400;font-display:swap;src:url(../../font/jost-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:500;font-display:swap;src:url(../../font/jost-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Amiri;font-display:swap;src:url(../../font/amiri.woff2) format("woff2")}
+:root{--bg:#0a0a0a;--rgb:10 10 10;--terang:244 242 238;--gelap:#050505;--tepi:#7a7772;--kosong:#4a4946;--lembut:#171716;--ink:#f4f2ee;--mute:#b9b6af;--line:#454340;--tombol:#f4f2ee;--on:#0a0a0a;--aksen:#f4f2ee;--isian:rgb(10 10 10/.5);--kaca:rgb(10 10 10/.9);--gading:#0a0a0a;--marun:#f4f2ee;--judul:"Limelight",Georgia,serif;--font:"Jost",system-ui,sans-serif;--olah:grayscale(1) contrast(1.16) brightness(1.06);color-scheme:dark}

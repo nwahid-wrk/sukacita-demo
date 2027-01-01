@@ -1,0 +1,6 @@
+@font-face{font-family:"Yesteryear";font-display:swap;src:url(../../font/yesteryear-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:VT323;font-display:swap;src:url(../../font/vt323-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Courier Prime";font-weight:400;font-display:swap;src:url(../../font/courier-prime-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Courier Prime";font-weight:500 700;font-display:swap;src:url(../../font/courier-prime-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Amiri;font-display:swap;src:url(../../font/amiri.woff2) format("woff2")}
+:root{--bg:#1c100a;--rgb:28 16 10;--terang:248 234 210;--gelap:#120905;--tepi:#8d6a50;--kosong:#8a4f2b;--lembut:#2b1a11;--ink:#f9ebd3;--mute:#d6bc9e;--line:#5c402d;--tombol:#f3b353;--on:#2a1608;--aksen:#f5a94b;--isian:rgb(28 16 10/.5);--kaca:rgb(28 16 10/.92);--gading:#1c100a;--marun:#f9ebd3;--judul:"Yesteryear",Georgia,serif;--font:"Courier Prime",system-ui,sans-serif;--olah:sepia(.5) saturate(1.35) contrast(.98) brightness(1.06);color-scheme:dark}

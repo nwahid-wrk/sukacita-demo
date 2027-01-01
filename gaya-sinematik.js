@@ -20,13 +20,15 @@ window.GAYA = (S) => {
   }
   const mesin = window.BASIC(S, {
     usai: 2300,
-    susun() {
+    susun({ thn, bln, hr }) {
+      // cap tanggal seperti di kamera analog
+      if (hr && document.body.classList.contains('analog')) for (const w of [document.querySelector('#cover .tamu'), $('home')]) w.append(el('span', { className: 'stempel', ariaHidden: 'true', textContent: `'${String(thn).slice(2)} ${bln} ${hr}` }));
       const cerita = [...document.querySelectorAll('#story>li')];
       adegan = [[$('home'), utama || amplop || giliran()], [$('ayat'), giliran()], ...['wanita', 'pria'].map((s) => [$('foto-' + s).closest('.person'), D[s].foto || giliran()]), [$('acara'), giliran()],
         ...cerita.map((li, i) => [li, D.cerita[i]?.foto || giliran()]), [$('rsvp'), giliran()], [$('akhir'), akhir || giliran()]].filter(([e, f]) => e && f);
       let antre = 0; const minta = () => (antre ||= requestAnimationFrame(() => { antre = 0; putar(); })); addEventListener('scroll', minta, { passive: true }); addEventListener('resize', minta); putar();
     },
-    mulai(c, W) { const b = document.body.classList; b.add('tutup'); setTimeout(() => { b.remove('tutup'); b.add('lepas'); }, 2900 * W); },
+    mulai(c, W) { const b = document.body.classList; b.add('tutup'); setTimeout(() => { b.remove('tutup'); b.add('lepas'); }, (b.contains('analog') ? 3700 : 2900) * W); },
   });
   return mesin;
 };
