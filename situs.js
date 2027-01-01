@@ -41,7 +41,7 @@ if (f) {
     document.getElementById('total').textContent = rp(d.harga + p.reduce((a, x) => a + x.rp, 0));
     document.getElementById('rincian').textContent = `Undangan ${rp(d.harga)}` + p.map((x) => ` + ${x.nama.toLowerCase()} ${rp(x.rp)}`).join('');
     const a = document.getElementById('kirim-order');
-    if (d.wa) a.href = `https://wa.me/${d.wa}?text=` + encodeURIComponent(`Halo SUKACITA, aku mau order undangan ${d.nama}${p.length ? ' dengan tambahan ' + p.map((x) => x.nama).join(', ') : ''}. Totalnya ${rp(d.harga + p.reduce((s, x) => s + x.rp, 0))}, ya?`);
+    if (d.wa) a.href = `https://wa.me/${d.wa}?text=` + encodeURIComponent(`Halo SUKACITA, aku mau order undangan ini:\n\nTemplate: ${d.nama}\nTambahan: ${p.map((x) => x.nama).join(', ') || 'Tidak ada'}\nTotal: ${rp(d.harga + p.reduce((s, x) => s + x.rp, 0))}\n\nLihat template: ${location.origin + location.pathname.replace('/template/', '/contoh/')}`);
   };
   f.addEventListener('change', hitung); hitung();
 }
