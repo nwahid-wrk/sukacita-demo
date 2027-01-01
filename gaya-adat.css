@@ -1,0 +1,26 @@
+/* Tambahan untuk tema Adat, dimuat setelah tema.css dan undangan.css */
+:root{--gading:var(--card);--marun:var(--ink)}
+.kembali{border:1px solid var(--line)}
+#cover .ganti-bahasa{color:var(--ink);transition:opacity .3s}#cover .ganti-bahasa span{background:var(--bg);box-shadow:inset 0 0 0 1px var(--gold)}#cover .ganti-bahasa .aktif{background:var(--gold);color:var(--bg)}#cover.buka .ganti-bahasa{opacity:0}
+.sudut{z-index:5}.nama span,.plakat h1 span{max-width:100%}
+#bahasa{position:absolute;z-index:6;top:18px;left:50%;margin-left:4px;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:var(--bg);color:var(--gold);font:500 13px Jost,Arial,sans-serif;cursor:pointer}
+#music:has(+#bahasa:not([hidden])){margin-left:-44px}#music[hidden]+#bahasa{margin-left:-20px}
+@media (max-height:540px){#bahasa{top:14px;left:auto;right:60px;margin:0;width:36px;height:36px}#music:has(+#bahasa:not([hidden])){margin:0}}
+.count span{text-transform:uppercase}
+.photo{position:relative;flex:none}.orang .gelar::before{content:", "}
+.orang>div:last-child{min-width:0}
+.pass dd p{font:inherit;color:inherit}.pass dd p+p{font:300 13px/1.5 Jost,Arial,sans-serif;color:var(--mute)}
+#b-dress{max-width:100%}
+.story li{max-width:100%}.story .pol{width:min(240px,70vw);aspect-ratio:4/3;margin:0 auto 12px;padding:5px;border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:3px}.story .pol>div{width:100%;height:100%;background:center/cover}.story .pol time{display:none}
+.gal button{position:relative;padding:0;background:none;overflow:hidden;cursor:zoom-in;min-width:0}.gal button>span{position:absolute;inset:0;background:center/cover}
+.gal button::after{content:"";position:absolute;inset:6px;border:1px solid var(--line);border-radius:inherit;pointer-events:none}.gal button{outline:0}
+.gal button:nth-child(2):last-child{grid-row:span 2}.gal button:only-child{grid-column:span 2}.gal button:nth-child(n+5):nth-child(odd):last-child{grid-column:span 2}
+.vid{margin:0;padding:0;box-shadow:none;max-width:none}.vid>*{position:absolute;inset:0;height:100%}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}.stats b{display:block;font:400 25px/1.2 var(--serif);color:var(--gold)}.stats span{display:block;font-size:11px;line-height:1.3;color:var(--mute)}
+.bank img.qris{grid-column:span 2;justify-self:center;width:min(200px,100%);background:#fff;padding:8px;border-radius:8px;margin:12px 0 10px}
+.turut>p{font:400 13px var(--serif);letter-spacing:.14em;color:var(--gold)}
+#b-qr{margin-top:22px;width:100%}#b-qr .qr-kotak{width:200px;padding:12px;box-shadow:0 0 0 1px var(--gold)}#b-qr .sub{color:var(--mute);font-size:13px;margin-top:6px}
+.powered{margin-top:22px;opacity:.8}.powered p{font:italic 500 15px/1.4 "Cormorant Garamond",Georgia,serif;margin-bottom:-8px}
+.powered span{display:block;width:178px;aspect-ratio:1500/410;margin:auto;background:currentColor;-webkit-mask:url(aset/logo-undangan.svg) center/contain no-repeat;mask:url(aset/logo-undangan.svg) center/contain no-repeat}
+#besar{margin:auto;border:0;background:none;max-width:94vw;max-height:92vh}#besar img{display:block;max-width:94vw;max-height:92vh}#besar::backdrop{background:rgba(10,6,4,.9)}
+.bank:has([data-t=kirimKado]) b{font-size:20px;letter-spacing:.02em;margin-top:10px}

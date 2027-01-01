@@ -1,401 +1,50 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Undangan Pernikahan Alya &amp; Raka</title><meta property="og:title" content="Game Arcade | SUKACITA"><meta property="og:description" content="Gaya game piksel klasik, lengkap dengan stage di setiap bagian."><meta property="og:image" content="https://nwahid-wrk.github.io/sukacita-demo/aset/kartu/arcade.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="../../aset/ikon.svg">
-<style>
-@font-face{font-family:"Amiri";font-weight:400;font-style:normal;font-display:swap;src:url("../../font/amiri-arabic-400-normal.woff2") format("woff2")}
-@font-face{font-family:"Press Start 2P";font-weight:400;font-style:normal;font-display:swap;src:url("../../font/press-start-2p-latin-400-normal.woff2") format("woff2")}
-@font-face{font-family:"VT323";font-weight:400;font-style:normal;font-display:swap;src:url("../../font/vt323-latin-400-normal.woff2") format("woff2")}
-</style><link rel="stylesheet" href="../../lama.css?v=3">
-<style>
-/* Palet game: malam #14172e, kuning koin #ffd23f, mawar #ff6b9d, biru #4d8bff, mint #4ecdc4. Gaya: arcade pixel, satu layar permainan penuh */
-:root{--bg:#14172e;--navy:#1b1f3b;--y:#ffd23f;--r:#ff6b9d;--b:#4d8bff;--m:#4ecdc4;--px:"Press Start 2P","Courier New",monospace;--vt:VT323,"Courier New",monospace}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#0b0d1c;color:#fff;font:22px/1.25 var(--vt);overflow-wrap:break-word}
-#app{max-width:480px;margin:0 auto;min-height:100dvh;background:var(--bg)}
-.scr{display:none}.scr.on{display:block}
-[hidden]{display:none!important}
-:focus-visible{outline:3px solid var(--y);outline-offset:2px}
-.px{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border:4px solid #fff;background:var(--y);color:var(--navy);font:12px var(--px);text-decoration:none;cursor:pointer;box-shadow:0 5px 0 #b08900;touch-action:manipulation}
-.px:active{transform:translateY(4px);box-shadow:0 1px 0 #b08900}
-.px.g{background:var(--m);box-shadow:0 5px 0 #2a8f88}
-.px.w{background:#fff;box-shadow:0 5px 0 #8c90b3}
-.lnk{background:none;border:0;color:#b9bce0;font:20px var(--vt);text-decoration:underline;cursor:pointer;padding:10px}
-/* Layar judul */
-#s-title.on{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:100dvh;padding:24px 20px;text-align:center;background:linear-gradient(#7ec8ff,#ffe2b0 70%,#8fd07a 70%)}
-#s-title canvas{width:min(100%,360px);image-rendering:pixelated}
-#s-title h1{font:14px/1.7 var(--px);color:var(--navy)}
-#s-title h1 b{display:block;font-size:26px;color:var(--navy);text-shadow:3px 3px 0 #fff}
-#s-title p{color:var(--navy);font-size:23px}
-.blink{animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:.25}}
-/* Layar bermain */
-#s-play.on{display:flex;flex-direction:column;height:100dvh}
-#hud{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;font:9px var(--px);background:var(--bg)}
-#pb{flex:1;height:12px;background:#2c3160;border:2px solid #fff;position:relative}
-#pf{height:100%;width:0;background:var(--m)}
-#pb i{position:absolute;top:-4px;width:6px;height:16px;background:var(--y);margin-left:-3px}
-#hc{color:var(--r)}
-#hud button{width:34px;height:30px;border:2px solid #fff;background:var(--navy);color:#fff;font:11px var(--px);cursor:pointer}
-#mus[aria-pressed=false],#mus2[aria-pressed=false]{opacity:.45;text-decoration:line-through}
-#view{position:relative;flex:1;min-height:0;background:#000}
-#cv{width:100%;height:100%;display:block;object-fit:contain;image-rendering:pixelated}
-/* Revisi: kotak dialog di atas kanvas supaya karakter di bawah tetap terlihat */
-#dlg{position:absolute;left:10px;right:10px;top:10px;padding:12px 14px;background:var(--navy);border:4px solid var(--y);box-shadow:0 0 0 4px var(--navy),6px 6px 0 4px rgba(0,0,0,.4);cursor:pointer;animation:dlIn .18s steps(3)}
-@keyframes dlIn{from{transform:translateY(-14px);opacity:0}}
-#dl-h{display:flex;justify-content:space-between;gap:8px;font:9px/1.6 var(--px);color:var(--y);margin-bottom:6px}
-#dl-h i{font-style:normal;color:#b9bce0}
-#dl-t{min-height:3.7em;font-size:23px}
-#pad{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg)}
-#pad .px{min-width:78px}
-/* Revisi: tombol lanjut tetap di bawah, menggantikan tombol jalan saat dialog terbuka */
-#dl-b{flex:1;font-size:12px}
-#pad.talk #bl,#pad.talk #ba,#pad.talk #br{display:none}
-#ba[aria-pressed=true]{background:var(--m);box-shadow:0 5px 0 #2a8f88}
-/* ===== Layar undangan: "peta level" vertikal ala arcade ===== */
-#s-final{position:relative;padding-bottom:calc(86px + env(safe-area-inset-bottom,0px));background:var(--bg)}
-#s-final.on{display:block}
-#s-final::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;background:repeating-linear-gradient(transparent 0 3px,rgba(0,0,0,.12) 3px 4px)}
-#fhud{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:#0b0d1c;border-bottom:4px solid var(--y);font:9px/1.5 var(--px)}
-#fhud .p1{color:var(--r)}#fhud .p2{color:var(--b)}#fhud .mid{color:var(--y);text-align:center}
-#fhud button{width:34px;height:30px;border:2px solid #fff;background:var(--navy);color:#fff;font:11px var(--px);cursor:pointer}
-/* sampul */
-.cover{position:relative;text-align:center;padding:26px 18px 34px;background:linear-gradient(#232a66,#8a6fb5 62%,#4f8f6a 62%,#3d7556);overflow:hidden}
-.cover .mq{display:inline-block;font:10px/1.6 var(--px);color:var(--navy);background:var(--y);padding:6px 12px;box-shadow:0 0 0 4px var(--navy),0 0 0 8px var(--y)}
-.cover canvas{display:block;margin:18px auto 6px;width:min(100%,300px);image-rendering:pixelated}
-.cover h2{font:12px/1.8 var(--px);color:#fff}
-.cover h2 b{display:block;font-size:24px;color:var(--y);text-shadow:4px 4px 0 var(--navy);margin:4px 0}
-.cover .date{display:inline-block;margin-top:10px;font:11px var(--px);color:#fff;background:var(--navy);border:3px solid #fff;padding:8px 10px}
-.cover .to{margin-top:14px;font-size:22px}
-.cover .score{margin-top:10px;font:9px/1.6 var(--px);color:var(--y)}
-.cover .down{margin-top:16px;font:9px var(--px);color:#fff}
-/* jalur peta */
-.map{position:relative;padding:8px 16px 10px 56px}
-.map::before{content:"";position:absolute;left:25px;top:0;bottom:0;border-left:4px dashed #3a4080}
-.stg{position:relative;padding:28px 0 8px;scroll-margin-top:70px}
-.stg>.node{position:absolute;left:-44px;top:28px;width:30px;height:30px;display:grid;place-items:center;font:9px var(--px);color:#b9bce0;background:var(--navy);border:3px solid #3a4080;transition:background .2s}
-.stg.seen>.node{background:var(--y);border-color:#fff;color:var(--navy)}
-.stg>header{margin-bottom:14px}
-.stg>header small{display:block;font:8px/1.6 var(--px);color:var(--m);letter-spacing:.1em}
-.stg>header h2{font:14px/1.6 var(--px);color:var(--y)}
-.stg>header p{color:#b9bce0;font-size:20px}
-.pc{background:#232850;border:4px solid var(--y);box-shadow:6px 6px 0 rgba(0,0,0,.4);padding:16px;display:grid;gap:6px;text-align:left}
-.pc h3{font:11px/1.6 var(--px);color:var(--y)}
-.mute{color:#b9bce0}
-.pc .px{margin-top:6px}
-.cen{text-align:center}
-/* ayat */
-.ayat{border-color:var(--m)}
-.ayat .ar{font:26px/2 "Amiri",serif;direction:rtl;text-align:center;color:#fff}
-.ayat .src{font:8px var(--px);color:var(--m);text-align:right}
-/* pilih pemain */
-.sel{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
-.pl{display:grid;gap:4px;align-content:start;text-align:center;padding:12px 8px;background:var(--navy);border:4px solid var(--r);box-shadow:5px 5px 0 rgba(0,0,0,.4)}
-.pl.p2{border-color:var(--b)}
-.pl .tag{font:8px var(--px);color:var(--navy);background:var(--r);padding:4px;justify-self:center}
-.pl.p2 .tag{background:var(--b)}
-.pl canvas{justify-self:center;width:64px;height:112px;image-rendering:pixelated;margin:6px 0}
-.pl b{font:9px/1.6 var(--px);color:#fff}
-.pl .par{font-size:18px;line-height:1.2;color:#b9bce0}
-.pl a{color:var(--m);font-size:19px}
-.vs{display:grid;place-items:center;font:16px var(--px);color:var(--y)}
-.bars{display:grid;gap:3px;margin-top:6px;text-align:left;font-size:17px}
-.bars span{display:flex;justify-content:space-between;gap:6px}
-.bars i{font-style:normal;color:var(--y);letter-spacing:-1px}
-/* hitung mundur */
-.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.cd div{display:grid;gap:6px;justify-items:center;padding:12px 4px;background:#000;border:4px solid #3a4080}
-.cd b{font:20px var(--px);color:var(--r);text-shadow:0 0 8px rgba(255,107,157,.6)}
-.cd span{font:7px var(--px);color:#b9bce0}
-#cdx{text-align:center;font:10px/1.6 var(--px);color:var(--y)}
-/* acara */
-.lv{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
-.lv .no{font:10px/1 var(--px);color:var(--navy);background:var(--m);padding:10px 8px;border:3px solid #fff}
-.lv .px{margin-top:8px;width:100%}
-/* dress code */
-.inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px}
-.inv figure{display:grid;gap:4px;font-size:17px;text-align:center;color:#b9bce0}
-.inv figure div{aspect-ratio:1;border:4px solid #fff;box-shadow:inset -6px -6px 0 rgba(0,0,0,.2),inset 6px 6px 0 rgba(255,255,255,.2)}
-/* kisah */
-.saves{display:grid;gap:10px}
-.saves details{background:#232850;border:4px solid #3a4080}
-.saves details[open]{border-color:var(--y)}
-.saves summary{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 12px;cursor:pointer;list-style:none;font:9px/1.6 var(--px)}
-.saves summary::-webkit-details-marker{display:none}
-.saves summary em{font-style:normal;color:var(--y)}
-.saves summary i{font-style:normal;color:#b9bce0}
-.saves details[open] summary i{transform:rotate(90deg)}
-.saves p{padding:0 14px 12px}
-/* galeri */
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.gal button{aspect-ratio:1;border:3px solid #fff;padding:0;cursor:pointer;background:var(--navy) center/cover no-repeat;image-rendering:pixelated;font:8px/1.5 var(--px);color:#fff;text-shadow:2px 2px 0 #000}
-.gal button:nth-child(1){grid-column:span 2;grid-row:span 2}
-#lb{border:4px solid var(--y);background:#000;padding:0;max-width:min(92vw,460px);margin:auto}
-#lb::backdrop{background:rgba(0,0,0,.8)}
-#lb img,#lb .ph{display:block;width:100%;max-height:75dvh;object-fit:contain}
-#lb .ph{aspect-ratio:1;display:grid;place-items:center;font:12px var(--px);color:#fff}
-#lb button{width:100%;min-height:48px;border:0;background:var(--y);color:var(--navy);font:11px var(--px);cursor:pointer}
-/* rsvp */
-form{display:grid;gap:12px}
-label,legend{display:block;font-size:20px;color:#b9bce0;margin-bottom:2px}
-input[type=text],select,textarea{width:100%;font:22px var(--vt);color:#fff;background:var(--navy);border:3px solid #6a6fa8;padding:8px 10px}
-fieldset{border:0}.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.seg label{margin:0}.seg input{position:absolute;opacity:0}
-.seg span{display:grid;place-items:center;min-height:46px;border:3px solid #6a6fa8;background:var(--navy);font-size:20px;text-align:center;cursor:pointer}
-.seg input:checked+span{background:var(--r);border-color:#fff;color:var(--navy)}
-.seg input:focus-visible+span{outline:3px solid var(--y)}
-#status{text-align:center;font-size:20px;color:#b9bce0}
-.coin{display:flex;align-items:center;gap:10px;font:9px/1.6 var(--px);color:var(--y)}
-.coin::before{content:"";width:22px;height:22px;flex:none;background:var(--y);border:3px solid #b08900;border-radius:50%;box-shadow:inset 3px 3px 0 #fff3b0}
-/* papan ucapan */
-.hs{display:grid;gap:0;background:#000;border:4px solid var(--r);padding:8px}
-.hs li{list-style:none;display:grid;grid-template-columns:44px 1fr;gap:8px;padding:10px 6px;border-bottom:2px dashed #2c3160}
-.hs li:last-child{border:0}
-.hs .rk{font:9px var(--px);color:var(--y);padding-top:4px}
-.hs b{font:9px/1.6 var(--px);color:var(--m)}
-.hs small{font:7px var(--px);color:var(--navy);background:var(--y);padding:2px 4px;margin-left:6px;vertical-align:middle}
-.hs p{font-size:20px;line-height:1.2;margin-top:2px}
-/* peti amplop */
-#chest{display:grid;justify-items:center;gap:10px;width:100%;padding:16px;background:none;border:4px dashed #6a6fa8;color:#fff;cursor:pointer}
-#chest canvas{width:96px;height:80px;image-rendering:pixelated}
-#chest span{font:10px var(--px);color:var(--y)}
-#loot{display:grid;gap:12px}
-.bank b{font:600 16px var(--px);letter-spacing:.04em;margin:6px 0;user-select:all;color:var(--m)}
-/* penutup */
-.end{text-align:center;padding:34px 20px 26px;background:linear-gradient(#14172e,#232a66)}
-.end h2{font:16px/1.7 var(--px);color:var(--y)}
-.end .cr{margin:18px 0;display:grid;gap:14px}
-.end .cr small{display:block;font:8px/1.6 var(--px);color:var(--m)}
-.end .cont{margin-top:18px;font:11px var(--px);color:var(--r)}
-.end .px{margin-top:12px}
-/* navigasi stage */
-#snav{position:fixed;z-index:30;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,480px);display:flex;gap:6px;overflow-x:auto;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#0b0d1c;border-top:4px solid var(--y);scrollbar-width:none}
-#snav::-webkit-scrollbar{display:none}
-#snav a{flex:none;display:grid;justify-items:center;gap:3px;min-width:58px;padding:6px 4px;border:2px solid #3a4080;color:#b9bce0;text-decoration:none;font:7px var(--px)}
-#snav a b{font:16px var(--vt);color:#fff}
-#snav a.cur{border-color:var(--y);color:var(--y);background:var(--navy)}
-.fx{position:fixed;top:-30px;z-index:40;font-size:24px;pointer-events:none;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(110dvh) rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.blink,.fx,#dlg{animation:none}}
-/* ===== Responsive: tablet & desktop ===== */
-body{background:#0b0d1c radial-gradient(#1b1f3b 1px,transparent 1.5px) 0 0/14px 14px}
-@media (min-width:600px){
-  #app{box-shadow:0 0 0 4px #1b1f3b,0 0 60px rgba(77,139,255,.15)}
-  #s-play.on{height:100dvh}
-  .pl canvas{width:80px;height:140px}
-  .pl b{font-size:10px}
-}
-@media (min-width:760px){
-  #app.wide{max-width:980px}
-  #app.wide #snav{width:min(100%,980px);justify-content:center}
-  #snav a{min-width:72px}
-  .cover{padding:40px 30px 46px}
-  .cover h2 b{font-size:34px}
-  .cover canvas{width:380px}
-  .map{padding:10px 40px 20px 96px}
-  .map::before{left:52px}
-  .stg>.node{left:-60px;width:36px;height:36px}
-  .stg>header h2{font-size:18px}
-  .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-  .sel{gap:18px}
-  .pl{padding:18px 14px}
-  .cd b{font-size:30px}
-  .gal{gap:10px;max-width:720px}
-  #form,.hs{max-width:720px}
-  .saves{grid-template-columns:1fr 1fr;align-items:start}
-  .ayat .ar{font-size:32px}
-}
-@media (min-width:1100px){
-  #app.wide{max-width:1080px}
-}
-</style>
-</head>
-<body><a class="kembali" href="../../template/arcade/" aria-label="Kembali"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg><span>Kembali</span></a>
-<div id="app">
-
-<section class="scr on" id="s-title">
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Game Arcade | SUKACITA</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#14172e">
+<meta property="og:title" content="Game Arcade | SUKACITA"><meta property="og:description" content="Gaya game piksel klasik, lengkap dengan stage di setiap bagian."><meta property="og:type" content="website"><meta property="og:image" content="https://nwahid-wrk.github.io/sukacita-demo/aset/kartu/arcade.jpg"><meta property="og:url" content="https://nwahid-wrk.github.io/sukacita-demo/contoh/arcade">
+<link rel="icon" href="../../aset/ikon.svg">
+<link rel="stylesheet" href="../../tema/arcade/tema.css?v=17"><link rel="stylesheet" href="../../undangan.css?v=17"><link rel="stylesheet" href="../../gaya-arcade.css?v=17"></head>
+<body><div id="app">
+<section class="scr on" id="cover">
   <canvas id="tc" width="240" height="140" aria-hidden="true"></canvas>
-  <h1>PERJALANAN<b><span data-k="wanita.panggilan"></span> &amp; <span data-k="pria.panggilan"></span></b></h1>
-  <p data-k="tanggalPanjang"></p>
-  <p id="guest" hidden></p>
-  <button class="px" id="start">▶ MULAI</button>
-  <p>Tinggal jalan dan ketuk untuk membaca. Tidak ada yang perlu dimenangkan.</p>
-  <button class="lnk" data-final>Lewati, langsung ke undangan</button>
+  <h1><span data-g="perjalanan"></span><b><span data-k="wanita.panggilan"></span> &amp; <span data-k="pria.panggilan"></span></b></h1>
+  <p data-t="tgl"></p>
+  <p class="untuk"><span data-t="kepada"></span><b id="guest"></b></p>
+  <button class="btn" id="openBtn" type="button">▶&nbsp;<span data-g="start"></span></button>
+  <p data-g="cara"></p>
+  <button class="lnk" type="button" data-final data-g="lewati"></button>
 </section>
-
 <section class="scr" id="s-play">
-  <div id="hud">
-    <span id="lv"></span><div id="pb"><div id="pf"></div></div><span id="hc"></span>
-    <button id="mus" aria-label="Musik" aria-pressed="false">♪</button>
-    <button data-final aria-label="Lewati ke undangan">▶▶</button>
-  </div>
-  <div id="view">
-    <canvas id="cv" width="360" height="520" aria-label="Pemandangan perjalanan Alya dan Raka"></canvas>
-    <div id="dlg" hidden role="dialog" aria-live="polite"><p id="dl-h"><span id="dl-hh"></span><i id="dl-n"></i></p><p id="dl-t"></p></div>
-  </div>
-  <div id="pad">
-    <button class="px" id="bl" aria-label="Jalan ke kiri">◀</button>
-    <button class="px w" id="ba" aria-pressed="true">AUTO</button>
-    <button class="px" id="br" aria-label="Jalan ke kanan">▶</button>
-    <button class="px" id="dl-b" hidden>LANJUT ▶</button>
-  </div>
+  <div id="hud"><span id="lv"></span><div id="pb"><div id="pf"></div></div><span id="hc"></span><button class="tb" type="button" data-final aria-label="Lewati ke undangan">▶▶</button></div>
+  <div id="view"><canvas id="cv" width="360" height="520"></canvas><div id="dlg" hidden role="dialog" aria-live="polite"><p id="dl-h"><span id="dl-j"></span><i id="dl-n"></i></p><p id="dl-t"></p></div></div>
+  <div id="pad"><button class="btn" id="bl" type="button" aria-label="Jalan ke kiri">◀</button><button class="btn w" id="ba" type="button" aria-pressed="true">AUTO</button><button class="btn" id="br" type="button" aria-label="Jalan ke kanan">▶</button><button class="btn" id="dl-b" type="button" hidden></button></div>
 </section>
-
-<style>
-/* ===== Fitur tambahan: live, video, QR kehadiran (player pass), QRIS ===== */
-#live{margin-top:16px}
-.live .dot{color:var(--r);animation:blinkdot 1s steps(2) infinite}
-@keyframes blinkdot{50%{opacity:.2}}
-.live p{font:20px/1.2 var(--vt)}
-#video{margin-top:18px}
-.vh{font:11px/1.6 var(--px);color:var(--y);margin-bottom:10px}
-.vid{position:relative;aspect-ratio:16/9;border:4px solid var(--y);box-shadow:6px 6px 0 rgba(0,0,0,.4);background:#000}
-.vid iframe,.vid video{position:absolute;inset:0;width:100%;height:100%;border:0}
-.qr-kartu{display:grid;justify-items:center;gap:6px;margin-top:8px;padding:14px 10px;border:4px dashed var(--y);text-align:center}
-.qr-judul{font:12px/1.6 var(--px);color:var(--y)}
-.qr-svg{width:min(200px,64vw);background:#fff;padding:8px;border:4px solid #fff;box-shadow:4px 4px 0 rgba(0,0,0,.4)}
-.qr-svg svg{display:block;width:100%;height:auto}
-.qr-nama{font:11px/1.6 var(--px);color:#fff}
-.qr-ket{font:19px/1.15 var(--vt);color:#c9cbe8}
-.pc.qris{justify-items:center;text-align:center}
-.pc.qris img{width:min(220px,100%);aspect-ratio:1;object-fit:contain;background:#fff;padding:8px;image-rendering:auto}
-</style>
-<section class="scr" id="s-final">
-  <div id="fhud">
-    <span class="p1">1UP<br><span data-k="wanita.panggilan"></span></span>
-    <span class="mid" id="fst">STAGE CLEAR</span>
-    <span class="p2" style="text-align:right">2UP<br><span data-k="pria.panggilan"></span></span>
-    <button id="mus2" aria-label="Musik" aria-pressed="false">♪</button>
-  </div>
-
-  <header class="cover" id="top">
-    <span class="mq">★ STAGE CLEAR ★</span>
-    <canvas id="cc" width="200" height="110" aria-hidden="true"></canvas>
-    <h2>THE WEDDING OF<b><span data-k="wanita.panggilan"></span> &amp; <span data-k="pria.panggilan"></span></b></h2>
-    <span class="date" id="cdate"></span>
-    <p class="to" id="fto" hidden></p>
-    <p class="score" id="fh"></p>
-    <p class="down blink">▼ GULIR UNTUK LANJUT ▼</p>
-  </header>
-
+<main class="scr" id="s-final">
+  <div id="fhud"><span class="p1">1UP<br><span data-k="wanita.panggilan"></span></span><span class="mid" id="fst">STAGE CLEAR</span><span class="p2">2UP<br><span data-k="pria.panggilan"></span></span></div>
+  <header class="cover" id="home"><span class="mq">★ STAGE CLEAR ★</span><canvas id="cc" width="200" height="110" aria-hidden="true"></canvas>
+    <h2>THE WEDDING OF<b><span data-k="wanita.panggilan"></span> &amp; <span data-k="pria.panggilan"></span></b></h2><span class="date" id="cdate"></span><p class="score" id="fh"></p><p class="down blink" data-g="gulir"></p></header>
   <div class="map">
-    <section class="stg" id="st-salam">
-      <span class="node">01</span>
-      <header><small>STAGE 01</small><h2>OPENING</h2><p>Salam pembuka</p></header>
-      <div class="duo">
-        <div class="pc cen">
-          <h3 id="salam"></h3>
-          <p id="pembuka"></p>
-        </div>
-        <div class="pc ayat">
-          <p class="ar" id="ayat-ar" lang="ar"></p>
-          <p id="ayat-id"></p>
-          <p class="src" id="ayat-src"></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="stg" id="st-mempelai">
-      <span class="node">02</span>
-      <header><small>STAGE 02</small><h2>PLAYER SELECT</h2><p>Kedua mempelai</p></header>
-      <div class="sel" id="sel"></div>
-    </section>
-
-    <section class="stg" id="st-waktu">
-      <span class="node">03</span>
-      <header><small>STAGE 03</small><h2>COUNTDOWN</h2><p>Menuju hari bahagia</p></header>
-      <div class="pc">
-        <div class="cd" role="timer" aria-live="off">
-          <div><b id="cd-d">00</b><span>HARI</span></div>
-          <div><b id="cd-h">00</b><span>JAM</span></div>
-          <div><b id="cd-m">00</b><span>MENIT</span></div>
-          <div><b id="cd-s">00</b><span>DETIK</span></div>
-        </div>
-        <p id="cdx"></p>
-        <a class="px g" id="gcal" target="_blank" rel="noopener">SIMPAN KE KALENDER</a>
-      </div>
-    </section>
-
-    <section class="stg" id="st-acara">
-      <span class="node">04</span>
-      <header><small>STAGE 04</small><h2>WORLD MAP</h2><p>Rangkaian acara</p></header>
-      <div class="duo" id="events"></div>
-      <div id="live" hidden></div>
-    </section>
-
-    <section class="stg" id="st-dress">
-      <span class="node">05</span>
-      <header><small>STAGE 05</small><h2>EQUIPMENT</h2><p>Dress code</p></header>
-      <div class="pc"><div class="inv" id="inv"></div><p id="dress"></p></div>
-    </section>
-
-    <section class="stg" id="st-kisah">
-      <span class="node">06</span>
-      <header><small>STAGE 06</small><h2>SAVE FILES</h2><p>Kisah kami</p></header>
-      <div class="saves" id="saves"></div>
-      <p class="cen"><button class="lnk" data-replay>Mainkan lagi perjalanannya</button></p>
-    </section>
-
-    <section class="stg" id="st-galeri">
-      <span class="node">07</span>
-      <header><small>STAGE 07</small><h2>GALLERY</h2><p>Momen kami</p></header>
-      <div class="gal" id="gal"></div>
-      <div id="video" hidden></div>
-    </section>
-
-    <section class="stg" id="st-rsvp">
-      <span class="node">08</span>
-      <header><small>STAGE 08</small><h2>INSERT COIN</h2><p>Konfirmasi kehadiran</p></header>
-      <form class="pc" id="form">
-        <p class="coin">1 KONFIRMASI = 1 COIN</p>
-        <div><label for="nama">Nama</label><input type="text" id="nama" required maxlength="60" placeholder="Nama lengkap"></div>
-        <fieldset><legend>Apakah kamu akan hadir?</legend><div class="seg">
-          <label><input type="radio" name="hadir" value="Hadir" checked><span>Hadir</span></label>
-          <label><input type="radio" name="hadir" value="Tidak hadir"><span>Tidak hadir</span></label>
-          <label><input type="radio" name="hadir" value="Masih ragu"><span>Masih ragu</span></label></div></fieldset>
-        <div><label for="jumlah">Jumlah tamu</label><select id="jumlah"><option>1</option><option>2</option></select></div>
-        <div><label for="ucapan">Ucapan dan doa</label><textarea id="ucapan" rows="3" maxlength="300" placeholder="Tulis ucapan untuk mempelai"></textarea></div>
-        <button class="px" type="submit">KIRIM KONFIRMASI</button>
-        <a class="px g" id="wa" target="_blank" rel="noopener" hidden>LANJUT DI WHATSAPP</a>
-        <p id="status" role="status"></p>
-        <div id="qr-tamu" class="qr-box" hidden></div>
-      </form>
-    </section>
-
-    <section class="stg" id="st-ucapan">
-      <span class="node">09</span>
-      <header><small>STAGE 09</small><h2>HIGH SCORES</h2><p>Ucapan dan doa</p></header>
-      <ol class="hs" id="hs"></ol>
-    </section>
-
-    <section class="stg" id="st-amplop">
-      <span class="node">10</span>
-      <header><small>STAGE 10</small><h2>BONUS CHEST</h2><p>Amplop digital</p></header>
-      <div class="pc">
-        <p id="amplop-t"></p>
-        <button id="chest" type="button" aria-expanded="false" aria-controls="loot"><canvas id="chc" width="24" height="20" aria-hidden="true"></canvas><span>▶ BUKA PETI</span></button>
-        <div id="loot" hidden></div>
-      </div>
-    </section>
+<section class="stg" id="ayat"><span class="node"></span><header><small></small><h2>OPENING</h2><p data-g="pembuka"></p></header><div class="duo"><div class="pc cen"><h3 data-t="salam"></h3><p data-t="pengantar"></p></div><div class="pc ayat"><p class="ar" id="basmalah" lang="ar" dir="rtl" hidden></p><p class="ar" id="ayat-ar" lang="ar" dir="rtl" hidden></p><p data-t="kutipan"></p><cite class="src" data-t="sumber"></cite></div></div></section>
+<section class="stg" id="mempelai"><span class="node"></span><header><small></small><h2>PLAYER SELECT</h2><p data-t="yangBerbahagia"></p></header><div class="sel"><article class="pl p1"><span class="tag">P1</span><canvas id="px-wanita" width="64" height="112" aria-hidden="true"></canvas><b id="nm-wanita"></b><p class="par" data-t="ortuWanita"></p><a class="ig" id="ig-wanita" target="_blank" rel="noopener"></a><div class="bars"><span><em data-g="cinta"></em><i aria-hidden="true">■■■■■</i></span><span><em data-g="bahagia"></em><i aria-hidden="true">■■■■■</i></span><span><em data-g="setia"></em><i aria-hidden="true">■■■■■</i></span></div></article><span class="vs">♥</span><article class="pl p2"><span class="tag">P2</span><canvas id="px-pria" width="64" height="112" aria-hidden="true"></canvas><b id="nm-pria"></b><p class="par" data-t="ortuPria"></p><a class="ig" id="ig-pria" target="_blank" rel="noopener"></a><div class="bars"><span><em data-g="cinta"></em><i aria-hidden="true">■■■■■</i></span><span><em data-g="bahagia"></em><i aria-hidden="true">■■■■■</i></span><span><em data-g="setia"></em><i aria-hidden="true">■■■■■</i></span></div></article></div></section>
+<section class="stg" id="b-hitung"><span class="node"></span><header><small></small><h2>COUNTDOWN</h2><p data-t="menuju"></p></header><div class="pc"><div class="cd count" role="timer"><div><b id="cd-d">0</b><span data-t="hari"></span></div><div><b id="cd-h">0</b><span data-t="jam"></span></div><div><b id="cd-m">0</b><span data-t="menit"></span></div><div><b id="cd-s">0</b><span data-t="detik"></span></div></div><p id="cdx"></p><a class="btn g" id="gcal" target="_blank" rel="noopener" data-t="kalender"></a></div></section>
+<section class="stg" id="acara"><span class="node"></span><header><small></small><h2>WORLD MAP</h2><p data-t="rangkaian"></p></header><div class="duo" id="events"></div></section>
+<section class="stg" id="b-dress"><span class="node"></span><header><small></small><h2>EQUIPMENT</h2><p data-t="dress"></p></header><div class="pc"><div class="inv" id="dress"></div><p id="teks-dress"></p></div></section>
+<section class="stg" id="b-cerita"><span class="node"></span><header><small></small><h2>SAVE FILES</h2><p data-t="cerita"></p></header><ol class="saves" id="story"></ol><p class="cen"><button class="lnk" type="button" data-replay data-g="ulang"></button></p></section>
+<section class="stg" id="b-galeri"><span class="node"></span><header><small></small><h2>GALLERY</h2><p data-t="galeri"></p></header><div id="galeri"><div class="gal" id="gal"></div></div><div id="b-video" hidden><h3 class="vh">▶ <span data-t="video"></span></h3><div class="vid" id="vid"></div></div></section>
+<section class="stg" id="rsvp"><span class="node"></span><header><small></small><h2>INSERT COIN</h2><p data-t="rsvp"></p></header><div class="pc"><p class="coin" data-g="koin"></p><form id="form" class="rsvp-form">
+    <div><label for="nama" data-t="nama"></label><input type="text" id="nama" required maxlength="80" data-tp="namaIsi" autocomplete="name"></div>
+    <fieldset><legend data-t="akanHadir"></legend><div class="seg"><label><input type="radio" name="hadir" value="hadir" checked><span data-t="hadir"></span></label><label><input type="radio" name="hadir" value="tidak"><span data-t="tidak"></span></label><label><input type="radio" name="hadir" value="ragu"><span data-t="ragu"></span></label></div></fieldset>
+    <div><label for="jumlah" data-t="jumlah"></label><select id="jumlah"></select></div>
+    <div><label for="ucapan" data-t="ucapan"></label><textarea id="ucapan" rows="3" maxlength="500" data-tp="ucapanIsi"></textarea></div>
+    <button class="btn" type="submit" data-t="kirim"></button><input class="jebakan" name="situs" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p id="status" role="status"></p>
+  </form></div></section>
+<section class="stg" id="b-ucapan"><span class="node"></span><header><small></small><h2>HIGH SCORES</h2><p data-t="ucapan"></p></header><div class="stats" id="stats"></div><div class="hs" id="wishes"></div></section>
+<section class="stg" id="hadiah"><span class="node"></span><header><small></small><h2>BONUS CHEST</h2><p data-t="amplop"></p></header><div class="pc"><p data-t="amplopSub"></p><button id="chest" type="button" aria-expanded="false" aria-controls="banks"><canvas id="chc" width="24" height="20" aria-hidden="true"></canvas><span id="peti"></span></button><div id="banks" hidden></div></div></section>
   </div>
-
-  <footer class="end" id="st-tutup">
-    <h2>THANK YOU<br>FOR PLAYING</h2>
-    <p id="penutup"></p>
-    <div class="cr" id="credits"></div>
-    <p id="salam2"></p>
-    <p class="cont blink">CONTINUE?</p>
-    <button class="px" data-replay>▶ MAIN LAGI</button>
-  <div class="powered"><p>Powered by</p><span role="img" aria-label="Sukacita Wedding Invitation"></span></div>
-  </footer>
-
+  <footer class="end" id="akhir"><h2>THANK YOU<br>FOR PLAYING</h2><p data-t="penutup"></p><div class="cr"><p><small data-t="berbahagia"></small><span data-k="wanita.panggilan"></span> &amp; <span data-k="pria.panggilan"></span></p><p data-t="keluarga"></p><div class="turut" id="turut" hidden></div></div><p data-t="salamPenutup"></p><p class="cont blink">CONTINUE?</p><button class="btn" type="button" data-replay>▶&nbsp;<span data-g="mainLagi"></span></button><div class="powered"><p>Powered by</p><span role="img" aria-label="Sukacita Wedding Invitation"></span></div></footer>
   <nav id="snav" aria-label="Navigasi undangan"></nav>
-  <dialog id="lb"><div id="lbc"></div><button type="button" id="lbx">TUTUP ✕</button></dialog>
-</section>
-
-</div>
-<script type="application/json" id="data-undangan">{"wanita": {"panggilan": "Alya", "nama": "Alya Putri Maharani", "rambut": "#8a4f7d", "baju": "#ff6b9d", "anak": "Putri pertama", "ayah": "Hendra Wijaya", "ibu": "Sri Wahyuni", "ig": "", "stat": [["Sabar", 5], ["Ceria", 4], ["Teliti", 5]]}, "pria": {"panggilan": "Raka", "nama": "Raka Aditya Pratama", "baju": "#4d8bff", "anak": "Putra kedua", "ayah": "Bambang Susilo", "ibu": "Ratna Dewi", "ig": "", "stat": [["Setia", 5], ["Kuat", 4], ["Humor", 4]]}, "bab": [{"tahun": "2022", "judul": "Satu Kelompok", "lokasi": "taman", "cuaca": "cerah", "gabung": true, "langit": ["#7ec8ff", "#e3f5ff"], "tanah": "#7bc96f", "dialog": ["Acara relawan literasi di Jakarta. Raka kebagian mengangkat kardus buku.", "Alya yang mencatat donasi. Lalu kardusnya sobek dan buku-buku berhamburan.", "Mereka memunguti buku bersama sampai sore, dan baru sadar belum saling bertanya nama."]}, {"tahun": "2023", "judul": "Obrolan Tanpa Jeda", "lokasi": "kedai", "cuaca": "senja", "langit": ["#ff9a6b", "#ffe2b0"], "tanah": "#8fbf6a", "dialog": ["Dari urusan relawan, jadi ngopi sebentar.", "Obrolannya lanjut sampai kedai tutup, lalu di halte sampai bus terakhir lewat."]}, {"tahun": "2025", "judul": "Jarak dan Rindu", "lokasi": "stasiun", "cuaca": "hujan", "langit": ["#5d6d8e", "#a9b7cf"], "tanah": "#6f8f7a", "dialog": ["Raka pindah kerja ke Surabaya. Setahun penuh mereka dipisahkan jarak.", "Tiap akhir pekan ada stasiun, hujan, dan teh hangat yang menunggu."]}, {"tahun": "2027", "judul": "Satu Kata Iya", "lokasi": "rumah", "cuaca": "bintang", "langit": ["#232a66", "#8a6fb5"], "tanah": "#4f8f6a", "dialog": ["Dua keluarga berkumpul di rumah Alya. Telapak tangan Raka dingin dan suaranya pelan, tapi pertanyaannya jelas.", "Alya tersenyum dan menjawab, “Iya.”"]}, {"tahun": "2028", "judul": "Hari Bahagia", "lokasi": "gedung", "cuaca": "kelopak", "akhir": true, "langit": ["#ffd57a", "#fff1c9"], "tanah": "#8fd07a", "dialog": ["Dua keluarga sepakat menentukan hari bahagia.", "Kamu sampai di akhir perjalanan kami. Terima kasih sudah ikut berjalan.", "Sampai jumpa di hari pernikahan kami."]}], "acara": [{"judul": "Akad Nikah", "mulai": "2028-05-20T08:00:00+07:00", "selesai": "2028-05-20T10:00:00+07:00", "tempat": "Masjid Contoh Al-Hikmah", "alamat": "Jl. Contoh Raya No. 10, Jakarta Selatan", "maps": ""}, {"judul": "Resepsi", "mulai": "2028-05-20T11:00:00+07:00", "selesai": "2028-05-20T14:00:00+07:00", "tempat": "Gedung Graha Melati", "alamat": "Jl. Contoh Raya No. 12, Jakarta Selatan", "maps": ""}], "zona": "Asia/Jakarta", "labelZona": "WIB", "rekening": [{"jenis": "bank", "bank": "Bank Contoh A", "nomor": "0000123456", "nama": "Alya Putri Maharani"}, {"jenis": "ewallet", "bank": "E-wallet Contoh", "nomor": "081200000000", "nama": "Raka Aditya Pratama"}], "qris": {"src": "", "nama": ""}, "whatsapp": "", "salam": "Assalamu’alaikum Warahmatullahi Wabarakatuh", "pembuka": "Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan resepsi pernikahan putra-putri kami. Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.", "ayat": {"ar": "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِقَوْمٍ يَتَفَكَّرُونَ", "arti": "Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antara kamu rasa cinta dan kasih sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.", "sumber": "QS. AR-RUM : 21"}, "dress": {"warna": [["#f3e3cf", "Krem"], ["#d9a5b3", "Dusty pink"], ["#9cb4a3", "Sage"], ["#7a8db8", "Biru kabut"]], "teks": "Kami akan senang jika tamu mengenakan pakaian formal dengan nuansa warna di atas. Hindari warna putih polos."}, "galeri": ["../../tema/navy-perak/contoh-utama.webp", "../../tema/navy-perak/contoh-cerita1.webp", "../../tema/navy-perak/contoh-cerita3.webp", "../../tema/navy-perak/contoh-akhir.webp"], "amplop": "Doa restu Anda adalah hadiah terindah bagi kami. Namun jika ingin memberikan tanda kasih, dapat melalui peti di bawah ini.", "kado": {"aktif": true, "nama": "Alya Putri Maharani", "alamat": "Jl. Contoh Raya No. 10, Jakarta Selatan 12345", "telp": ""}, "live": {"aktif": false, "judul": "Siaran Langsung", "platform": "YouTube", "url": "", "ket": ""}, "video": {"aktif": false, "judul": "Video Prewedding", "url": ""}, "turut": {"aktif": true, "daftar": ["Keluarga Besar Bapak Contoh", "Keluarga Besar Ibu Contoh"]}, "rsvp": {"simpan": true, "ucapan": true, "maks": 2}, "checkin": {"aktif": false}, "server": null, "penutup": "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.", "keluarga": ["Bapak Hendra Wijaya & Ibu Sri Wahyuni", "Bapak Bambang Susilo & Ibu Ratna Dewi"], "salamPenutup": "Wassalamu’alaikum Warahmatullahi Wabarakatuh", "demo": true, "musik": "../../aset/musik-bawaan.m4a"}</script>
-<script src="../../lama/arcade.js?v=3"></script><script src="../../lama.js?v=3"></script>
-<style>body:has(#s-play.on) .kembali{display:none}#fhud{padding-left:68px}#s-title .lnk{color:#14172e}</style></body>
-</html>
+</main>
+</div><div class="apung"><button id="bahasa" type="button" hidden></button><button id="music" type="button" aria-label="Musik" aria-pressed="false">♪</button></div><dialog id="besar"><img alt=""></dialog><canvas id="kelopak" hidden></canvas><a class="kembali" href="../../template/arcade/" aria-label="Kembali"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg><span>Kembali</span></a>
+<script type="application/json" id="isi">{"tema":"arcade","bahasa":["id","en"],"t":{"id":{"sampul":"Undangan Pernikahan","kepada":"Kepada Yth. Bapak/Ibu/Saudara/i","tamu":"Tamu Undangan","maaf":"Mohon maaf apabila terdapat kesalahan penulisan nama dan gelar.","buka":"Buka Undangan","ata":"Dengan bahagia kami mengundang Anda ke pernikahan","mempelai":"Mempelai","menuju":"Menuju Hari Bahagia","hari":"Hari","jam":"Jam","menit":"Menit","detik":"Detik","kalender":"Simpan ke Kalender","maps":"Buka Google Maps","dress":"Dress Code","cerita":"Cerita Kami","galeri":"Galeri Foto","video":"Video Kami","putar":"Putar video","rsvp":"Konfirmasi Kehadiran","rsvpSub":"Mohon konfirmasi kehadiran Anda untuk membantu kami mempersiapkan acara.","respons":"Total Respons","hadir":"Hadir","totalTamu":"Total Tamu","tidakHadir":"Tidak Hadir","nama":"Nama","namaIsi":"Nama lengkap","akanHadir":"Apakah Anda akan hadir?","tidak":"Tidak hadir","ragu":"Masih ragu","jumlah":"Jumlah tamu","ucapan":"Ucapan & doa","ucapanIsi":"Tulis ucapan untuk mempelai","kirim":"Kirim Konfirmasi","kosong":"Belum ada ucapan. Jadilah yang pertama mengirimkan doa.","mengirim":"Mengirim…","terima":"Terima kasih, konfirmasi Anda sudah kami terima.","gagal":"Belum terkirim. Periksa internet Anda, lalu coba lagi.","isiNama":"Isi nama Anda terlebih dahulu.","pratinjau":"Ini pratinjau, jadi konfirmasi tidak disimpan.","amplop":"Amplop Digital","amplopSub":"Doa restu Anda adalah hadiah terindah bagi kami. Namun jika ingin memberikan tanda kasih, dapat melalui:","ketuk":"Ketuk kotak kado untuk membuka","salinNomor":"Salin Nomor","salinAlamat":"Salin Alamat","tersalin":"Tersalin ✓","tekanLama":"Tekan lama untuk menyalin","unduhQris":"Unduh QRIS","kirimKado":"Kirim Kado","atasNama":"a.n.","keluarga":"beserta keluarga besar kedua mempelai","turut":"Turut mengundang:","tutup":"Tutup","selesai":"selesai","qrJudul":"QR Check-in","qrSub":"Tunjukkan QR ini di meja penerima tamu.","bahasa":"English","akanMenikah":"Kami akan menikah","rangkaian":"Rangkaian Acara","rangkaianSub":"Acara akan diselenggarakan pada:","ketukSegel":"Ketuk segel untuk membuka","terimaKasih":"Terima kasih","berbahagia":"Kami yang berbahagia,","yangBerbahagia":"Yang Berbahagia","waktu":"Waktu","tempat":"Tempat","beranda":"Beranda","navAcara":"Acara","navRsvp":"RSVP","hadiah":"Hadiah","pernikahan":"Pernikahan","pembuka":"Pembuka","doa":"Doa","navCerita":"Cerita","navGaleri":"Galeri","navVideo":"Video","navPenutup":"Penutup","sampulBelakang":"Sampul Belakang","kehadiran":"Kehadiran","salam":"Assalamu’alaikum Warahmatullahi Wabarakatuh.","pengantar":"Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-⁠putri kami.","kutipan":"“Di antara tanda-tanda (kebesaran)-⁠Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa cinta dan kasih sayang.”","sumber":"QS. Ar-Rum: 21 · Terjemahan Kementerian Agama RI","penutup":"Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu. Atas kehadiran dan doanya, kami ucapkan terima kasih.","salamPenutup":"Wassalamu’alaikum Warahmatullahi Wabarakatuh.","tgl":"Sabtu, 20 Mei 2028","ortuWanita":"Putri pertama dari Bapak Hendra Wijaya & Ibu Sri Wahyuni","ortuPria":"Putra kedua dari Bapak Bambang Susilo & Ibu Ratna Dewi","acara":[{"nama":"Akad Nikah","tgl":"Sabtu, 20 Mei 2028","jam":"08.00 – 10.00 WIB"},{"nama":"Resepsi","tgl":"Sabtu, 20 Mei 2028","jam":"11.00 – 14.00 WIB"}],"ceritaIsi":[{"waktu":"2021","judul":"Pertama bertemu","isi":"Satu kelompok di sebuah acara relawan, lalu lanjut mengobrol sampai lupa waktu."},{"waktu":"2024","judul":"Menjalin komitmen","isi":"Belajar saling memahami dan bertumbuh bersama."},{"waktu":"2027","judul":"Lamaran","isi":"Dua keluarga bertemu dan sepakat menentukan hari bahagia."}],"dressTeks":"Nuansa krem, dusty pink, sage, atau biru kabut. Mohon hindari warna putih polos.","turutNama":["Keluarga Besar Bapak Contoh","Keluarga Besar Ibu Contoh"]},"en":{"sampul":"The Wedding of","kepada":"Dear","tamu":"Our Honoured Guest","maaf":"We apologise for any misspelling of names or titles.","buka":"Open Invitation","ata":"With joy, we invite you to the wedding of","mempelai":"Bride & Groom","menuju":"Counting the Days","hari":"Days","jam":"Hours","menit":"Minutes","detik":"Seconds","kalender":"Save to Calendar","maps":"Open Google Maps","dress":"Dress Code","cerita":"Our Story","galeri":"Photo Gallery","video":"Our Video","putar":"Play video","rsvp":"Will You Join Us?","rsvpSub":"Please let us know if you can come, so we can prepare for the day.","respons":"Responses","hadir":"Attending","totalTamu":"Total Guests","tidakHadir":"Not Attending","nama":"Name","namaIsi":"Full name","akanHadir":"Will you attend?","tidak":"Not attending","ragu":"Not sure yet","jumlah":"Number of guests","ucapan":"Wishes & prayers","ucapanIsi":"Write your wishes for the couple","kirim":"Send RSVP","kosong":"No wishes yet. Be the first to send yours.","mengirim":"Sending…","terima":"Thank you, we have received your response.","gagal":"Not sent yet. Check your connection and try again.","isiNama":"Please enter your name first.","pratinjau":"This is a preview, so responses are not saved.","amplop":"Wedding Gift","amplopSub":"Your prayers are the most beautiful gift to us. If you would like to send a token of love, you may do so here:","ketuk":"Tap the gift box to open","salinNomor":"Copy Number","salinAlamat":"Copy Address","tersalin":"Copied ✓","tekanLama":"Press and hold to copy","unduhQris":"Download QRIS","kirimKado":"Send a Gift","atasNama":"Name:","keluarga":"together with our families","turut":"Also inviting you:","tutup":"Close","selesai":"finish","qrJudul":"Check-in QR","qrSub":"Show this QR at the reception desk.","bahasa":"Indonesia","akanMenikah":"We are getting married","rangkaian":"Wedding Events","rangkaianSub":"We look forward to seeing you on:","ketukSegel":"Tap the seal to open","terimaKasih":"Thank you","berbahagia":"With love,","yangBerbahagia":"The Happy Couple","waktu":"Time","tempat":"Venue","beranda":"Home","navAcara":"Events","navRsvp":"RSVP","hadiah":"Gifts","pernikahan":"Wedding","pembuka":"Opening","doa":"Blessing","navCerita":"Story","navGaleri":"Gallery","navVideo":"Video","navPenutup":"Closing","sampulBelakang":"Back Cover","kehadiran":"RSVP","salam":"Assalamu’alaikum Warahmatullahi Wabarakatuh.","pengantar":"By the grace of Allah SWT, we joyfully invite you to the wedding of our son and daughter.","kutipan":"“And among His Signs is this, that He created for you mates from among yourselves, that ye may dwell in tranquillity with them, and He has put love and mercy between your hearts.”","sumber":"Ar-Rum: 21 · Abdullah Yusuf Ali","penutup":"It would be an honour and a joy for us to have you with us on our day. Thank you for your presence, your prayers, and your blessings.","salamPenutup":"Wassalamu’alaikum Warahmatullahi Wabarakatuh.","tgl":"Saturday, 20 May 2028","ortuWanita":"The first daughter of Mr. Hendra Wijaya & Mrs. Sri Wahyuni","ortuPria":"The second son of Mr. Bambang Susilo & Mrs. Ratna Dewi","acara":[{"nama":"Akad Nikah","tgl":"Saturday, 20 May 2028","jam":"08:00 – 10:00 WIB"},{"nama":"Reception","tgl":"Saturday, 20 May 2028","jam":"11:00 – 14:00 WIB"}],"ceritaIsi":[{"waktu":"2021","judul":"How we met","isi":"We were in the same team at a volunteer event, and talked until we lost track of time."},{"waktu":"2024","judul":"Growing together","isi":"Learning to understand each other and grow side by side."},{"waktu":"2027","judul":"The proposal","isi":"Our families met and chose the day together."}],"dressTeks":"Shades of cream, dusty pink, sage, or misty blue. Kindly avoid plain white.","turutNama":["The family of Mr. Contoh","The family of Mrs. Contoh"]}},"agama":"islam","arab":{"pembuka":"بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ","ayat":"وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِقَوْمٍ يَتَفَكَّرُونَ"},"basmalah":"بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ","wanita":{"panggilan":"Alya","nama":"Alya Putri Maharani","gelar":"S.Ds.","ig":"","foto":{"src":"../../lama/wajah-wanita.webp"}},"pria":{"panggilan":"Raka","nama":"Raka Aditya Pratama","gelar":"S.T.","ig":"","foto":{"src":"../../lama/wajah-pria.webp"}},"sampul":{"amplop":{"src":"../../tema/navy-perak/contoh-utama.webp"},"utama":{"src":"../../tema/navy-perak/contoh-utama.webp","pos":"55% 4%","uk":"auto 108%"},"akhir":{"src":"../../tema/navy-perak/contoh-akhir.webp","pos":"50% 6%","uk":"auto 98%"}},"acara":[{"tempat":"Masjid Contoh Al-Hikmah","alamat":"Jl. Contoh Raya No. 10, Jakarta Selatan","maps":"https://www.google.com/maps/search/?api=1&query=Masjid%20Contoh%20Al-Hikmah%2C%20Jl.%20Contoh%20Raya%20No.%2010%2C%20Jakarta%20Selatan","tanggal":"2028-05-20","mulai":"2028-05-20T01:00:00.000Z","selesai":"2028-05-20T03:00:00.000Z"},{"tempat":"Gedung Graha Melati","alamat":"Jl. Contoh Raya No. 12, Jakarta Selatan","maps":"https://www.google.com/maps/search/?api=1&query=Gedung%20Graha%20Melati%2C%20Jl.%20Contoh%20Raya%20No.%2012%2C%20Jakarta%20Selatan","tanggal":"2028-05-20","mulai":"2028-05-20T04:00:00.000Z","selesai":"2028-05-20T07:00:00.000Z"}],"dress":{"warna":["#f3e3cf","#d9a5b3","#9cb4a3","#7a8db8"]},"cerita":[{},{},{}],"galeri":[{"src":"../../tema/navy-perak/contoh-utama.webp"},{"src":"../../tema/navy-perak/contoh-cerita1.webp"},{"src":"../../tema/navy-perak/contoh-cerita3.webp"},{"src":"../../tema/navy-perak/contoh-akhir.webp"}],"video":"","rekening":[{"bank":"Bank Contoh A","nomor":"0000123456","nama":"Alya Putri Maharani"},{"bank":"E-wallet Contoh","nomor":"081200000000","nama":"Raka Aditya Pratama"}],"kado":{"nama":"Alya Putri Maharani","alamat":"Jl. Contoh Raya No. 10, Jakarta Selatan 12345","telp":""},"turut":2,"musik":"../../aset/musik-bawaan.m4a","maks":2,"tanggal":"2028-05-20","hiasan":null,"kelopak":[],"slug":"contoh-arcade","pratinjau":true,"tamu":""}</script>
+<script src="../../gaya-game.js?v=17"></script><script src="../../gaya-arcade.js?v=17"></script><script src="../../undangan.js?v=17"></script></body></html>

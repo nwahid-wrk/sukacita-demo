@@ -1,0 +1,42 @@
+/* Tambahan untuk tema Game Arcade, dimuat setelah tema.css dan undangan.css */
+:root{--gading:#fff;--marun:var(--navy)}
+#cover{position:relative}#cover .lnk{color:var(--bg)}body:has(#s-play.on) .kembali{display:none}
+.kembali{border-radius:0;border:3px solid var(--navy);font:20px/1 var(--vt)}
+#cover .ganti-bahasa{font:20px/1 var(--vt)}#cover .ganti-bahasa span{border-radius:0!important;background:var(--navy);border:3px solid var(--navy)}#cover .ganti-bahasa .aktif{background:var(--y);color:var(--navy)}
+.apung{position:fixed;z-index:40;top:calc(8px + env(safe-area-inset-top,0px));left:50%;width:min(100%,480px);transform:translateX(-50%);display:flex;justify-content:flex-end;gap:6px;padding-right:10px;pointer-events:none}.apung[inert]{visibility:hidden}
+#app.wide~.apung{width:min(100%,980px)}@media (min-width:1100px){#app.wide~.apung{width:min(100%,1080px)}}
+.apung button{pointer-events:auto;width:34px;height:30px;border:2px solid #fff;background:var(--navy);color:#fff;font:10px var(--px);cursor:pointer}
+#hud{padding-right:52px;text-transform:uppercase;min-height:46px}#app:has(~.apung #bahasa:not([hidden])) #hud{padding-right:92px}
+#fhud{padding-right:56px;min-height:50px}#app:has(~.apung #bahasa:not([hidden])) #fhud{padding-right:96px}#fhud .p1,#fhud .p2{min-width:0;overflow-wrap:anywhere}#fhud .p2{text-align:right}
+body:has(.kembali) #fhud{padding-left:68px}
+@media (max-width:759px){#fhud{font-size:8px}}
+.btn,#dl-b,#chest span{text-transform:uppercase;text-align:center}.btn{line-height:1.4}
+#cover .untuk span{display:block;font-size:20px}#cover .untuk b{font-weight:400;font-size:27px}
+#dl-j{text-transform:uppercase}
+.cover .score,.cover .down,.coin,#cdx,.pc h3{text-transform:uppercase}
+.pc h3[data-t=salam]{text-transform:none}.ayat cite{font-style:normal;text-transform:uppercase;line-height:1.7}
+.pl .gelar::before{content:", "}.bars em{font-style:normal}
+.cd span{text-transform:uppercase}
+.lv .isi{display:grid;gap:4px}.lv .tpt,.lv .tpt+p{color:#b9bce0}
+#dress{display:grid;grid-template-columns:repeat(auto-fill,64px);justify-content:center}#dress i{aspect-ratio:1;border:4px solid #fff;box-shadow:inset -6px -6px 0 rgba(0,0,0,.2),inset 6px 6px 0 rgba(255,255,255,.2)}#teks-dress{text-align:center}
+.saves{list-style:none;counter-reset:berkas}.saves li{counter-increment:berkas;background:#232850;border:4px solid #3a4080;padding:12px}.saves li:first-child{border-color:var(--y)}
+.saves li::before{content:"FILE " counter(berkas);font:9px/1.6 var(--px);color:var(--y)}.saves .isi-c{display:grid;gap:4px;margin-top:4px}.saves time{font:9px/1.6 var(--px);color:var(--m)}.saves h3{font:10px/1.6 var(--px)}.saves .isi-c p{padding:0}
+.saves .pol{aspect-ratio:4/3;margin:8px 0;border:3px solid #fff}.saves .pol>div{width:100%;height:100%;background:center/cover}.saves .pol time{display:none}
+.gal button{position:relative;overflow:hidden;cursor:zoom-in}.gal button>span{position:absolute;inset:0;background:center/cover}.gal button:only-child{grid-column:1/-1}
+#b-video{margin-top:18px}#galeri[hidden]+#b-video{margin-top:0}.vh{text-transform:uppercase}.vid{padding:0;margin:0;max-width:none}.vid>*{height:100%;aspect-ratio:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px;text-align:center;max-width:720px}.stats div{background:#000;border:3px solid #3a4080;padding:10px 2px}.stats b{display:block;font:16px/1.4 var(--px);color:var(--y)}.stats span{font-size:17px;line-height:1;color:#b9bce0}
+.hs{counter-reset:peringkat}.hs>div{counter-increment:peringkat;grid-template-columns:44px auto 1fr!important;align-items:center}.hs>div::before{content:"#" counter(peringkat);font:9px var(--px);color:var(--y)}.hs small{justify-self:start;margin:0;text-transform:uppercase}.hs p{grid-column:2/-1}.hs .kosong{grid-column:auto;padding:12px 6px;font-size:20px}
+#banks{gap:12px;margin-top:12px}.bank b{overflow-wrap:anywhere}.bank small{color:#b9bce0;font-size:20px}.bank p{color:#b9bce0}.bank:has([data-t=kirimKado]) b{font:10px/1.6 var(--px);color:#fff}
+.bank:has(.qris){justify-items:center;text-align:center}.bank img.qris{width:min(220px,100%);background:#fff;padding:8px}
+.end .turut p{font:8px/1.6 var(--px);color:var(--m);text-transform:uppercase}.end .turut ul{list-style:none}.end .cr small{text-transform:uppercase}
+.powered{margin-top:34px;opacity:.85}.powered p{font-size:19px;margin-bottom:-6px}
+.powered span{display:block;width:222px;max-width:72vw;aspect-ratio:1500/410;margin:auto;background:currentColor;-webkit-mask:url(aset/logo-undangan.svg) center/contain no-repeat;mask:url(aset/logo-undangan.svg) center/contain no-repeat}
+#b-qr{text-align:center}#b-qr h2{font:12px/1.6 var(--px);color:var(--y)}#b-qr .qr-kotak{box-shadow:6px 6px 0 rgba(0,0,0,.4)}
+#besar{margin:auto;border:4px solid var(--y);padding:0;background:#000;max-width:94vw;max-height:92vh}#besar img{display:block;max-width:90vw;max-height:88vh}#besar::backdrop{background:rgba(0,0,0,.8)}
+@media (max-width:759px){body:has(#cover.buka) .kembali{padding:0}body:has(#cover.buka) .kembali span{display:none}}
+.apung #bahasa{font:9px var(--px);letter-spacing:0}
+#cover h1>span{text-transform:uppercase}
+#dress{grid-template-columns:repeat(auto-fit,54px)}@media (min-width:760px){#dress{grid-template-columns:repeat(auto-fit,72px)}#rsvp>.pc{max-width:720px}}
+#cover h1{width:100%;max-width:100%}#cover h1 b{display:block}
+.sel>.pl{min-width:0;overflow-wrap:anywhere}#nm-wanita,#nm-pria{max-width:100%;overflow-wrap:anywhere}
+.sel{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}

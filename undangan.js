@@ -13,7 +13,28 @@ const mauBahasa = (D.pratinjau && dariUrl.get('bahasa')) || simpan.get(kBahasa);
 let bhs = D.bahasa.includes(mauBahasa) ? mauBahasa : D.bahasa[0];
 let T = D.t[bhs];
 // gaya khusus sebuah tema (misalnya /gaya-tirai.js)
-const bagi = { D, $, el, reduksi }, GY = window.GAYA ? window.GAYA(bagi) : null;
+const bagi = { D, $, el, reduksi, muatNama, kartuTiket, kelopakPelan }, GY = window.GAYA ? window.GAYA(bagi) : null;
+/* kartu acara gaya tiket (Floral, Adat): judul, tanggal kecil, lalu daftar waktu dan tempat. Hasilnya dipakai lagi saat bahasa diganti. */
+function kartuTiket() {
+  document.querySelectorAll('.bank').forEach((b) => { b.classList.add('card'); b.querySelectorAll('.btn').forEach((n) => n.classList.add('sec')); });
+  const K = [...document.querySelectorAll('#events .acara')].map((k, i) => {
+    const a = D.acara[i], [h3, tgl, jam, tpt, ...lain] = [...k.children], bulan = el('small'), W = el('dt'), P = el('dt'), maps = k.querySelector('a'), alamat = lain.find((n) => n.tagName === 'P');
+    k.className = 'pass acara';
+    k.replaceChildren(el('header', {}, [h3, el('div', { className: 'cal' }, [bulan, el('b', { textContent: +a.tanggal.slice(8) })])]), el('dl', {}, [el('div', {}, [W, el('dd', {}, [jam, tgl])]), a.tempat && el('div', {}, [P, el('dd', {}, [tpt, alamat])])]), ...(maps ? [maps] : []));
+    return [bulan, new Date(a.tanggal + 'T00:00:00Z'), W, P];
+  });
+  return (b, t) => { for (const [n, d, W, P] of K) { n.textContent = d.toLocaleDateString(b === 'en' ? 'en-GB' : 'id-ID', { month: 'short', timeZone: 'UTC' }).toUpperCase(); W.textContent = t.waktu; P.textContent = t.tempat; } };
+}
+function kelopakPelan() { for (let i = 0; i < 12; i++) { const p = el('i', { className: 'petal' }); p.style.cssText = `left:${(i * 83) % 100}%;animation-duration:${9 + (i % 5) * 2}s;animation-delay:${-i * 1.7}s`; document.body.append(p); } }
+/* nama panjang dikecilkan supaya tidak terpotong di tengah kata; "sisa" = ruang yang dikosongkan di kiri dan kanan */
+function muatNama(pilihan, sisa = () => 0, terkecil = 26) {
+  for (const h of document.querySelectorAll(pilihan)) {
+    h.style.fontSize = ''; const cs = getComputedStyle(h.parentElement), lebar = h.parentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - sisa(h); if (!(lebar > 0)) continue;
+    const gaya = getComputedStyle(h), uk = parseFloat(gaya.fontSize), c = el('span'); c.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;display:inline-block;max-width:none'; Object.assign(c.style, { fontFamily: gaya.fontFamily, fontWeight: gaya.fontWeight, letterSpacing: gaya.letterSpacing, fontSize: uk + 'px' }); document.body.append(c);
+    const besar = Math.max(...(h.querySelector('[data-k]') ? [...h.querySelectorAll('[data-k]')] : [h]).flatMap((n) => n.textContent.split(/\s+/)).map((k) => { c.textContent = k; return c.offsetWidth; })); c.remove();
+    if (besar > lebar - 12) h.style.fontSize = Math.max(terkecil, (uk * (lebar - 12)) / besar).toFixed(1) + 'px';
+  }
+}
 
 /* ---------- kunci gambar: klik kanan, tahan lama, seret, salin ---------- */
 const isian = (e) => e.target.closest && e.target.closest('input,textarea,select,[contenteditable]');
@@ -74,7 +95,7 @@ if (!D.cerita.length) $('b-cerita').hidden = true;
 
 /* ---------- galeri: berputar tanpa ujung ---------- */
 const G = $('gal'), N = D.galeri.length, besar = $('besar');
-const salinan = N > 1 ? [0, 1, 2] : [1];
+const salinan = N > 1 && !GY?.galeriBiasa ? [0, 1, 2] : [1]; // galeriBiasa: foto berjajar tanpa diulang
 salinan.forEach((set) => D.galeri.forEach((f, i) => {
   const b = el('button', { type: 'button', ariaLabel: `Foto ${i + 1}` }, [el('span')]);
   pasang(b.firstChild, f);
@@ -84,7 +105,7 @@ salinan.forEach((set) => D.galeri.forEach((f, i) => {
 }));
 besar.onclick = () => besar.close();
 if (!N) $('galeri').hidden = true;
-if (N < 2) document.querySelector('.arrows').hidden = true;
+if (N < 2 && document.querySelector('.arrows')) document.querySelector('.arrows').hidden = true;
 const posG = (i) => (G.children[i] ? G.children[i].offsetLeft - G.offsetLeft : 0);
 const tengahG = () => (G.clientWidth - (G.children[0]?.offsetWidth || 0)) / 2;
 let gx = 0;
@@ -134,7 +155,7 @@ if (D.turut) { $('turut').hidden = false; $('turut').append(tt('p', 'turut'), kT
 if (D.qr) {
   const kotak = el('div', { className: 'qr-kotak' });
   const q = window.qrcode(0, 'M'); q.addData(D.qr); q.make(); kotak.innerHTML = q.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
-  document.querySelector('#rsvp .wrap').append(el('div', { id: 'b-qr', className: 'm' }, [tt('h2', 'qrJudul'), tt('p', 'qrSub', 'sub'), kotak]));
+  (document.querySelector('#rsvp .wrap') || $('rsvp')).append(el('div', { id: 'b-qr', className: 'm' }, [tt('h2', 'qrJudul'), tt('p', 'qrSub', 'sub'), kotak]));
 }
 
 /* ---------- RSVP ---------- */
@@ -261,13 +282,13 @@ $('openBtn').onclick = $('openBtn2').onclick = () => {
   if (GY) GY.mulai(c, W); else c.classList.add('buka');
   setMusic(true);
   if (D.kode && !D.pratinjau) fetch('/api/buka', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ slug: D.slug, kode: D.kode }) }).catch(() => {});
-  setTimeout(hujan, jeda.hujan * W);
+  if (jeda.hujan != null) setTimeout(hujan, jeda.hujan * W);
   setTimeout(() => { scrollTo(0, 0); terbuka(); }, jeda.usai * W);
-  if (!reduksi) setTimeout(() => { if (!sentuh && scrollY < 5) setAuto(true); }, jeda.auto);
+  if (!reduksi && jeda.auto) setTimeout(() => { if (!sentuh && scrollY < 5) setAuto(true); }, jeda.auto);
 };
 /* pratinjau dashboard: langsung ke bagian yang sedang diisi */
 const bagian = dariUrl.get('bagian');
-if (D.pratinjau && bagian) { $('cover').style.transition = 'none'; $('cover').classList.add('buka'); terbuka(); document.querySelectorAll(MUNCUL).forEach((n) => n.classList.add('tampak')); const ke = () => { const n = $(bagian); if (n && !n.hidden) scrollTo(0, n.getBoundingClientRect().top + scrollY); }; ke(); addEventListener('load', ke); }
+if (D.pratinjau && bagian) { $('cover').style.transition = 'none'; $('cover').classList.add('buka'); terbuka(); document.querySelectorAll(MUNCUL).forEach((n) => n.classList.add('tampak')); const ke = () => { const n = $(bagian); if (GY?.ke) return GY.ke(bagian); if (n && !n.hidden) scrollTo(0, n.getBoundingClientRect().top + scrollY); }; ke(); addEventListener('load', ke); }
 })();
 /* Live Demo: kembali ke halaman asal pengunjung (landing page atau detail template) */
 (() => { const k = document.querySelector('.kembali'); if (!k || !document.referrer) return; const r = new URL(document.referrer), a = new URL(k.href), dasar = a.pathname.replace(/template\/[^/]+\/?$/, ''); if (r.origin === a.origin && r.pathname.startsWith(dasar) && r.pathname !== location.pathname) k.href = r.href; })();

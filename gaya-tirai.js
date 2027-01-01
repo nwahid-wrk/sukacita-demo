@@ -20,15 +20,7 @@ window.GAYA = (S) => {
     if (D.tanggal) return kalender(bhs);
     $('t-hari').hidden = $('kal').hidden = true; $('kal').parentElement.classList.add('satu'); $('t-nama').textContent = T.tgl;
   }
-  /* nama panjang dikecilkan supaya tidak terpotong di tengah kata */
-  function muat() {
-    for (const h of document.querySelectorAll('.isi h1,#home h2,#akhir h2')) {
-      h.style.fontSize = ''; const lebar = h.parentElement.clientWidth - (h.closest('.isi') ? 48 : 0); if (!(lebar > 0)) continue;
-      const uk = parseFloat(getComputedStyle(h).fontSize), c = el('span'); c.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;display:inline-block;max-width:none;font:${uk}px var(--script)`; document.body.append(c);
-      const besar = Math.max(...[...h.querySelectorAll('[data-k]')].flatMap((n) => n.textContent.split(/\s+/)).map((k) => { c.textContent = k; return c.offsetWidth; })); c.remove();
-      if (besar > lebar - 12) h.style.fontSize = Math.max(26, (uk * (lebar - 12)) / besar).toFixed(1) + 'px';
-    }
-  }
+  const muat = () => S.muatNama('.isi h1,#home h2,#akhir h2', (h) => (h.closest('.isi') ? 48 : 0));
 
   $("amplop").onclick = () => { const a=$("amplop"), bk=$("banks"); if(a.ariaExpanded==="true")return;
     S.setAuto(false); a.ariaExpanded="true"; a.classList.add("pecah"); $("petunjuk").classList.add("pergi");

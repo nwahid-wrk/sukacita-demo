@@ -1,0 +1,27 @@
+/* Tambahan untuk tema Floral, dimuat setelah tema.css dan undangan.css */
+:root{--gading:var(--card);--marun:var(--ink)}
+#home h2{font-size:clamp(38px,11vw,72px)}
+#home h2,#akhir h2,#cover h1 span{max-width:100%}
+#cover .btn{gap:8px}
+#cover .ganti-bahasa{z-index:3;color:var(--on)}#cover .ganti-bahasa span{background:color-mix(in srgb,var(--ink) 62%,transparent)}#cover .ganti-bahasa .aktif{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+#bahasa{position:fixed;z-index:20;top:calc(14px + env(safe-area-inset-top,0px));right:calc(66px + env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:500 14px var(--font);cursor:pointer}
+#bahasa:has(+#music[hidden]){right:14px}
+.photo{position:relative;overflow:hidden}
+.person .gelar::before{content:", "}
+.tanpa-foto .frame{display:none}
+.pass dd p{font:inherit}.pass dd p+p{font:400 14px/1.45 var(--font);color:var(--mute)}
+#b-dress{margin-top:44px}#b-dress h3{font-size:22px}
+.story .pol{max-width:340px;aspect-ratio:4/3;margin:4px 0 12px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:18px}.story .pol>div{width:100%;height:100%;border-radius:12px;background:center/cover}.story .pol time{display:none}
+.gal button{position:relative;padding:0;background:none;cursor:zoom-in;overflow:hidden}.gal button>span{position:absolute;inset:0;border-radius:inherit;background:center/cover}
+.gal:has(>:only-child){justify-content:center}
+#b-video{margin-top:72px}#galeri[hidden]+#b-video{margin-top:0}.vid{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px;box-shadow:none}.vid>*{border-radius:15px;overflow:hidden}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:440px;margin:26px auto 0}.stats b{display:block;font:600 30px/1.2 var(--serif);color:var(--gold);font-variant-numeric:lining-nums}.stats span{display:block;font-size:12px;line-height:1.3;color:var(--mute)}
+.bank img.qris{display:block;width:min(240px,100%);background:#fff;border-radius:14px;padding:8px;margin:12px auto}
+.bank .btn{margin-top:2px}.bank p{margin-bottom:16px}
+#turut>p{font:italic 500 19px var(--serif);color:var(--gold)}
+#akhir{padding-bottom:250px}
+nav button{min-width:0}nav span{max-width:100%;text-align:center;line-height:1.15}
+.powered{margin-top:60px;opacity:.8}.powered p{font:italic 500 15px/1.4 var(--serif);margin-bottom:-8px}
+.powered span{display:block;width:222px;max-width:72vw;aspect-ratio:1500/410;margin:auto;background:currentColor;-webkit-mask:url(aset/logo-undangan.svg) center/contain no-repeat;mask:url(aset/logo-undangan.svg) center/contain no-repeat}
+#b-qr .qr-kotak{border-radius:14px;box-shadow:none;border:1px solid var(--line)}
+#besar{margin:auto;border:0;background:none;max-width:94vw;max-height:92vh}#besar img{display:block;max-width:94vw;max-height:92vh}#besar::backdrop{background:rgba(20,24,18,.88)}
