@@ -5,6 +5,7 @@ html{scroll-behavior:smooth;--n:76px}#order{scroll-margin-top:var(--n)}
 .nav.malam{background:var(--marun-tua);border-color:transparent;color:var(--krem)}.nav.malam>a img{filter:brightness(0) invert(1)}.nav.malam nav a:hover{color:var(--krem);text-decoration:underline;text-underline-offset:6px}.nav.malam>.tombol{background:var(--krem);color:var(--marun)}
 .nav nav{display:flex;gap:36px;font-size:17px}.nav nav a:hover{color:var(--marun)}
 .nav .buka-menu{display:none}
+h1,h2,.langkah h3,.b1{overflow-wrap:break-word}
 h2.besar{font-size:clamp(42px,4.6vw,64px);line-height:1.03}
 .hero{padding-top:36px}
 .hero .atas{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
@@ -48,7 +49,7 @@ h2.besar{font-size:clamp(42px,4.6vw,64px);line-height:1.03}
 .harga{display:flex;justify-content:space-between;gap:40px;padding-block:136px}
 .harga .kiri{width:600px;display:grid;gap:28px;justify-items:start;align-content:start}
 .angka{font-weight:500;color:var(--marun);font-size:clamp(68px,7.800vw,112px);line-height:1;letter-spacing:-.045em}
-.harga .kanan{width:520px}
+.harga .kanan{width:520px}.harga .kanan>.k{font-size:19px;line-height:28px}
 .tambah{list-style:none;margin-top:18px;border-bottom:1px solid var(--garis)}
 .tambah li{border-top:1px solid var(--garis);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
 .tambah .k{font-size:19px;line-height:28px}.tambah .rp{font-weight:500;color:var(--marun);font-size:22px;white-space:nowrap}
