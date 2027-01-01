@@ -274,7 +274,7 @@ addEventListener('scroll', () => (px ||= requestAnimationFrame(paralaks)), { pas
 const gulirBadan = (v) => (document.documentElement.style.overflow = document.body.style.overflow = v);
 main.inert = apung.inert = true; gulirBadan('hidden'); history.scrollRestoration = 'manual';
 const MUNCUL = '.m,.as,.mekar,[data-io]', amati = () => document.querySelectorAll(MUNCUL).forEach((n) => { if (!n.classList.contains('tampak')) io.observe(n); });
-Object.assign(bagi, { setAuto, amati });
+Object.assign(bagi, { setAuto, amati }); window.KADO?.(bagi);
 function terbuka() { $('cover').classList.add('selesai'); main.inert = apung.inert = false; gulirBadan(''); amati(); awalGaleri(); }
 $('openBtn').onclick = $('openBtn2').onclick = () => {
   const c = $('cover'); if (c.classList.contains('buka') || c.classList.contains('pecah')) return;

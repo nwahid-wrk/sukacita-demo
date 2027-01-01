@@ -1,0 +1,9 @@
+/* Kado berlapis: kotak, kartu, dinding depan, tutup. #kado sengaja tidak membuat stacking context, supaya kartu bisa berada di antara lapisannya. */
+#hadiah .wrap{position:relative;isolation:isolate}
+#kado.lapis{--k:min(64vw,310px);width:var(--k);height:var(--k);filter:none;margin:calc(var(--k)*.34) auto 0}
+#kado.lapis img{position:absolute;inset:0;width:100%;height:100%;translate:0 calc(var(--k)*-.24);transition:translate .85s cubic-bezier(.5,0,.2,1);animation:4.5s ease-in-out infinite goyang!important;transform-origin:43% 88%}
+#kado.lapis .k-kotak{z-index:1}#kado.lapis .k-depan{z-index:4}#kado.lapis .k-tutup{z-index:5}
+#kado.lapis:before{content:"";position:absolute;z-index:0;left:6%;right:2%;top:58%;bottom:3%;border-radius:50%;background:radial-gradient(closest-side,rgba(10,4,1,.75),transparent);filter:blur(10px);translate:0 calc(var(--k)*-.24);transition:translate .85s cubic-bezier(.5,0,.2,1)}
+#kado.lapis[aria-expanded=true] img{translate:0 0;animation:none!important}#kado.lapis[aria-expanded=true]:before{translate:0 0}
+#kado.lapis~.petunjuk{margin-top:calc(var(--k)*-.2);transition:opacity .3s}#kado.lapis~.petunjuk.pergi{opacity:0}
+#kado.lapis~#banks{margin-top:26px}#kado.lapis~#banks .bank{z-index:7}
