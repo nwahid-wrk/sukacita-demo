@@ -43,6 +43,7 @@ if (f) {
     document.getElementById('rincian').textContent = `Undangan ${rp(d.harga)}` + p.map((x) => ` + ${x.nama.toLowerCase()} ${rp(x.rp)}`).join('');
     const a = document.getElementById('kirim-order');
     if (d.wa) a.href = `https://wa.me/${d.wa}?text=` + encodeURIComponent(`Halo SUKACITA, aku mau order undangan ini:\n\nTemplate: ${d.nama}\nTambahan: ${p.map((x) => x.nama).join(', ') || 'Tidak ada'}\nTotal: ${rp(d.harga + p.reduce((s, x) => s + x.rp, 0))}${d.demo ? `\n\nLihat template: ${location.origin + location.pathname.replace('/template/', '/contoh/')}` : ''}`);
+    document.getElementById('order-menu').href = a.href;
   };
   f.addEventListener('change', hitung); hitung();
 }
