@@ -1,0 +1,5 @@
+@font-face{font-family:"Gilda Display";font-display:swap;src:url(../../font/gilda-display-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:400;font-display:swap;src:url(../../font/instrument-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:500;font-display:swap;src:url(../../font/instrument-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Amiri;font-display:swap;src:url(../../font/amiri.woff2) format("woff2")}
+:root{--bg:#0b1317;--rgb:11 19 23;--lembut:#142026;--ink:#f1ebdf;--mute:#b4bebd;--line:#3a4a50;--tombol:#f1ebdf;--on:#0b1317;--aksen:#e9b07a;--isian:rgb(11 19 23/.5);--kaca:rgb(11 19 23/.86);--gading:#0b1317;--marun:#f1ebdf;--judul:"Gilda Display",Georgia,serif;--font:"Instrument Sans",system-ui,sans-serif;color-scheme:dark}
