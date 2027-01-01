@@ -2,7 +2,16 @@ document.documentElement.classList.add('js');
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('tampak'); io.unobserve(e.target); } }), { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
 document.querySelectorAll('.muncul').forEach((n) => io.observe(n));
 const mb = document.querySelector('.buka-menu'), mn = document.querySelector('.nav nav');
-if (mb) { const s = (v) => { mn.classList.toggle('buka', v); mb.setAttribute('aria-expanded', v); }; mb.onclick = () => s(!mn.classList.contains('buka')); mn.onclick = () => s(false); addEventListener('keydown', (e) => e.key === 'Escape' && s(false)); }
+if (mb) { const s = (v) => { mn.classList.toggle('buka', v); mb.setAttribute('aria-expanded', v); }; mb.onclick = () => s(!mn.classList.contains('buka')); mn.onclick = (e) => e.target.closest('a') && s(false); addEventListener('keydown', (e) => e.key === 'Escape' && s(false)); }
+// dropdown Template: kursor cukup diarahkan, sentuhan dan keyboard lewat tombolnya
+const tr = document.querySelector('.turun');
+if (tr) {
+  const b = tr.querySelector('button'), s = (v) => { tr.classList.toggle('buka', v); b.setAttribute('aria-expanded', v); }, kursor = (e) => e.pointerType === 'mouse' && matchMedia('(min-width:761px)').matches; let t;
+  b.onclick = (e) => s(e.detail && tr.dataset.arah ? true : !tr.classList.contains('buka'));
+  tr.addEventListener('pointerenter', (e) => { if (!kursor(e)) return; clearTimeout(t); tr.dataset.arah = '1'; s(true); }); tr.addEventListener('pointerleave', (e) => { if (!kursor(e)) return; delete tr.dataset.arah; t = setTimeout(() => s(false), 160); });
+  tr.querySelector('.panel').onclick = (e) => e.target.closest('a') && s(false); tr.addEventListener('focusout', (e) => e.relatedTarget && !tr.contains(e.relatedTarget) && s(false));
+  addEventListener('pointerdown', (e) => tr.contains(e.target) || s(false)); addEventListener('keydown', (e) => { if (e.key === 'Escape' && tr.classList.contains('buka')) { s(false); b.focus(); } });
+}
 const garis = () => document.querySelector('.nav')?.classList.toggle('gulir', scrollY > 8); addEventListener('scroll', garis, { passive: true }); garis();
 // animasi: judul per kata, bagian yang tertahan lalu bergeser ke samping, undangan yang membesar, kursor panah
 const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches, batas = (v) => Math.min(1, Math.max(0, v));
