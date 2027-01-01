@@ -3,6 +3,7 @@ const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersec
 document.querySelectorAll('.muncul').forEach((n) => io.observe(n));
 const mb = document.querySelector('.buka-menu'), mn = document.querySelector('.nav nav');
 if (mb) { const s = (v) => { mn.classList.toggle('buka', v); mb.setAttribute('aria-expanded', v); }; mb.onclick = () => s(!mn.classList.contains('buka')); mn.onclick = () => s(false); addEventListener('keydown', (e) => e.key === 'Escape' && s(false)); }
+const garis = () => document.querySelector('.nav')?.classList.toggle('gulir', scrollY > 8); addEventListener('scroll', garis, { passive: true }); garis();
 // animasi: judul per kata, bagian yang tertahan lalu bergeser ke samping, undangan yang membesar, kursor panah
 const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches, batas = (v) => Math.min(1, Math.max(0, v));
 if (!tenang) {
@@ -13,10 +14,10 @@ if (!tenang) {
   }
   const st = [...document.querySelectorAll('.strip img')], pg = document.querySelector('.pengalaman'), rel = pg?.querySelector('.rel'), lu = document.querySelector('.luas'), lebar = matchMedia('(min-width:901px) and (min-height:600px)');
   let t = 0;
-  const maju = (n) => { const r = n.getBoundingClientRect(); return batas(-r.top / Math.max(1, r.height - innerHeight)); };
+  const nav = document.querySelector('.nav'), tinggi = () => nav?.offsetHeight || 0, maju = (n) => { const r = n.getBoundingClientRect(), a = tinggi(); return batas((a - r.top) / Math.max(1, r.height - innerHeight + a)); };
   const g = () => {
     t = 0; st.forEach((n, i) => (n.style.translate = `0 ${-Math.min(10, scrollY / (i % 2 ? 60 : 90))}%`));
-    if (pg) { const p = lebar.matches ? maju(pg) : 0; rel.style.translate = lebar.matches ? `${-batas((p - .06) / .86) * Math.max(0, rel.scrollWidth - document.documentElement.clientWidth)}px 0` : ''; pg.classList.toggle('malam', p > .3); }
+    if (pg) { const p = lebar.matches ? maju(pg) : 0; rel.style.translate = lebar.matches ? `${-batas((p - .06) / .86) * Math.max(0, rel.scrollWidth - document.documentElement.clientWidth)}px 0` : ''; const m = p > .3; pg.classList.toggle('malam', m); nav?.classList.toggle('malam', m && pg.getBoundingClientRect().bottom > tinggi()); }
     if (lu) { const r = lu.getBoundingClientRect(); lu.style.setProperty('--p', batas((innerHeight * .45 - r.top) / (r.height - innerHeight * .75)).toFixed(4)); }
   };
   addEventListener('scroll', () => (t ||= requestAnimationFrame(g)), { passive: true }); addEventListener('resize', g); addEventListener('load', g); g();
